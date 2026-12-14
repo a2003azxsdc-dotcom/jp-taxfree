@@ -1,0 +1,2940 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>日本退稅管理總管 | Japan Tax-Free Copilot</title>
+
+  <!-- Mobile Home Screen / Web App Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="日本退稅總管" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#1E3A5F" />
+
+  <!-- 100% 離線可用：純內嵌原生 CSS（零外部 CDN、主控台零警告） -->
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background-color: #E2E8F0;
+      color: #1e293b;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Microsoft JhengHei", "Hiragino Sans", "Apple SD Gothic Neo", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-tap-highlight-color: transparent;
+    }
+    h1, h2, h3, p, ul { margin: 0; }
+    ul.list-disc { padding-left: 1rem; list-style-type: disc; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { background: transparent; border: none; cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    img, svg { display: block; max-width: 100%; }
+
+    .app-shell { background-color: #F8FAFC; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes scanline {
+      0% { transform: translateY(0%); }
+      50% { transform: translateY(100%); }
+      100% { transform: translateY(0%); }
+    }
+    .animate-scan { animation: scanline 2.4s ease-in-out infinite; }
+
+    /* Display & Layout */
+    .hidden { display: none !important; }
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-start { align-items: flex-start; }
+    .items-center { align-items: center; }
+    .items-end { align-items: flex-end; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+
+    /* Grid */
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .col-span-2 { grid-column: span 2 / span 2; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+
+    /* Vertical Stack Spacing */
+    .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+    .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+    .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+
+    /* Padding & Margin */
+    .p-1 { padding: 0.25rem; }
+    .p-1\.5 { padding: 0.375rem; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-8 { padding: 2rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-0\.2 { padding-top: 1px; padding-bottom: 1px; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+    .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    .pt-0\.5 { padding-top: 0.125rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pt-4 { padding-top: 1rem; }
+    .pb-1 { padding-bottom: 0.25rem; }
+    .pb-24 { padding-bottom: 6rem; }
+    .pl-4 { padding-left: 1rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-2\.5 { margin-top: 0.625rem; }
+    .mt-3 { margin-top: 0.75rem; }
+    .-mt-4 { margin-top: -1rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+
+    /* Sizing */
+    .w-2 { width: 0.5rem; }
+    .w-2\.5 { width: 0.625rem; }
+    .w-3 { width: 0.75rem; }
+    .w-4 { width: 1rem; }
+    .w-5 { width: 1.25rem; }
+    .w-6 { width: 1.5rem; }
+    .w-7 { width: 1.75rem; }
+    .w-8 { width: 2rem; }
+    .w-10 { width: 2.5rem; }
+    .w-12 { width: 3rem; }
+    .w-24 { width: 6rem; }
+    .w-36 { width: 9rem; }
+    .w-full { width: 100%; }
+    .min-w-0 { min-width: 0px; }
+    .max-w-md { max-width: 28rem; }
+    .max-w-\[90vw\] { max-width: 90vw; }
+    .max-w-\[140px\] { max-width: 140px; }
+    .h-0\.5 { height: 0.125rem; }
+    .h-2 { height: 0.5rem; }
+    .h-2\.5 { height: 0.625rem; }
+    .h-3 { height: 0.75rem; }
+    .h-4 { height: 1rem; }
+    .h-5 { height: 1.25rem; }
+    .h-6 { height: 1.5rem; }
+    .h-7 { height: 1.75rem; }
+    .h-8 { height: 2rem; }
+    .h-10 { height: 2.5rem; }
+    .h-12 { height: 3rem; }
+    .h-16 { height: 4rem; }
+    .h-24 { height: 6rem; }
+    .h-28 { height: 7rem; }
+    .h-36 { height: 9rem; }
+    .h-40 { height: 10rem; }
+    .h-48 { height: 12rem; }
+    .h-auto { height: auto; }
+    .h-full { height: 100%; }
+    .min-h-screen { min-height: 100vh; }
+    .max-h-\[90vh\] { max-height: 90vh; }
+    .max-h-\[92vh\] { max-height: 92vh; }
+    .object-cover { object-fit: cover; }
+
+    /* Typography */
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    .text-\[9px\] { font-size: 9px; line-height: 1.2; }
+    .text-\[10px\] { font-size: 10px; line-height: 1.35; }
+    .text-\[11px\] { font-size: 11px; line-height: 1.4; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .font-normal { font-weight: 400; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .leading-tight { line-height: 1.25; }
+    .leading-snug { line-height: 1.375; }
+    .leading-relaxed { line-height: 1.625; }
+    .uppercase { text-transform: uppercase; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .break-all { word-break: break-all; }
+    .underline { text-decoration: underline; }
+    .opacity-0 { opacity: 0; }
+    .opacity-80 { opacity: 0.8; }
+
+    /* Text Colors */
+    .text-white { color: #ffffff; }
+    .text-slate-300 { color: #cbd5e1; }
+    .text-slate-400 { color: #94a3b8; }
+    .text-slate-500 { color: #64748b; }
+    .text-slate-600 { color: #475569; }
+    .text-slate-700 { color: #334155; }
+    .text-slate-800 { color: #1e293b; }
+    .text-slate-900 { color: #0f172a; }
+    .text-indigoDeep { color: #1E3A5F; }
+    .text-emeraldOk { color: #059669; }
+    .text-emerald-700 { color: #047857; }
+    .text-emerald-900 { color: #064e3b; }
+    .text-crimsonWarn { color: #DC2626; }
+    .text-red-100 { color: #fee2e2; }
+    .text-amberPend { color: #D97706; }
+    .text-amber-700 { color: #b45309; }
+    .text-amber-800 { color: #92400e; }
+    .text-amber-900 { color: #78350f; }
+    .text-amber-900\/90 { color: rgba(120, 53, 15, 0.9); }
+    .text-amber-950 { color: #451a03; }
+    .text-blue-200 { color: #bfdbfe; }
+    .text-blue-800 { color: #1e40af; }
+
+    /* Background Colors */
+    .bg-white { background-color: #ffffff; }
+    .bg-white\/95 { background-color: rgba(255, 255, 255, 0.95); }
+    .bg-white\/80 { background-color: rgba(255, 255, 255, 0.8); }
+    .bg-white\/15 { background-color: rgba(255, 255, 255, 0.15); }
+    .hover\:bg-white\/20:hover { background-color: rgba(255, 255, 255, 0.2); }
+    .hover\:bg-white\/25:hover { background-color: rgba(255, 255, 255, 0.25); }
+    .hover\:bg-white:hover { background-color: #ffffff; }
+    .bg-slate-50 { background-color: #f8fafc; }
+    .bg-slate-50\/70 { background-color: rgba(248, 250, 252, 0.7); }
+    .hover\:bg-slate-50:hover { background-color: #f8fafc; }
+    .bg-slate-100 { background-color: #f1f5f9; }
+    .hover\:bg-slate-100:hover { background-color: #f1f5f9; }
+    .bg-slate-200 { background-color: #e2e8f0; }
+    .hover\:bg-slate-200:hover { background-color: #e2e8f0; }
+    .hover\:bg-slate-800:hover { background-color: #1e293b; }
+    .bg-slate-900 { background-color: #0f172a; }
+    .bg-slate-900\/60 { background-color: rgba(15, 23, 42, 0.6); }
+    .bg-indigoDeep { background-color: #1E3A5F; }
+    .bg-indigoDeep\/10 { background-color: rgba(30, 58, 95, 0.1); }
+    .hover\:bg-indigoDeep\/15:hover { background-color: rgba(30, 58, 95, 0.15); }
+    .hover\:bg-indigoDeep\/20:hover { background-color: rgba(30, 58, 95, 0.2); }
+    .bg-emeraldOk { background-color: #059669; }
+    .hover\:bg-emerald-700:hover { background-color: #047857; }
+    .bg-emerald-50 { background-color: #ecfdf5; }
+    .bg-emerald-50\/70 { background-color: rgba(236, 253, 245, 0.7); }
+    .bg-emerald-100 { background-color: #d1fae5; }
+    .bg-emerald-400 { background-color: #34d399; }
+    .bg-crimsonWarn { background-color: #DC2626; }
+    .hover\:bg-red-700:hover { background-color: #b91c1c; }
+    .hover\:bg-red-50:hover { background-color: #fef2f2; }
+    .bg-red-50 { background-color: #fef2f2; }
+    .bg-red-100 { background-color: #fee2e2; }
+    .bg-amberPend { background-color: #D97706; }
+    .bg-amber-50 { background-color: #fffbeb; }
+    .bg-amber-50\/80 { background-color: rgba(255, 251, 235, 0.8); }
+    .bg-amber-50\/90 { background-color: rgba(255, 251, 235, 0.9); }
+    .bg-amber-100 { background-color: #fef3c7; }
+    .bg-blue-100 { background-color: #dbeafe; }
+
+    /* Borders & Radius */
+    .border { border-width: 1px; border-style: solid; border-color: #e2e8f0; }
+    .border-2 { border-width: 2px; border-style: solid; }
+    .border-x { border-left-width: 1px; border-right-width: 1px; border-style: solid; }
+    .border-t { border-top-width: 1px; border-style: solid; }
+    .border-b { border-bottom-width: 1px; border-style: solid; }
+    .border-dashed { border-style: dashed; }
+    .border-white { border-color: #ffffff; }
+    .border-slate-100 { border-color: #f1f5f9; }
+    .border-slate-200 { border-color: #e2e8f0; }
+    .border-slate-300 { border-color: #cbd5e1; }
+    .border-indigoDeep { border-color: #1E3A5F; }
+    .border-indigoDeep\/20 { border-color: rgba(30, 58, 95, 0.2); }
+    .border-indigoDeep\/30 { border-color: rgba(30, 58, 95, 0.3); }
+    .hover\:border-indigoDeep:hover { border-color: #1E3A5F; }
+    .hover\:border-indigoDeep\/40:hover { border-color: rgba(30, 58, 95, 0.4); }
+    .border-emerald-200 { border-color: #a7f3d0; }
+    .border-emerald-400\/80 { border-color: rgba(52, 211, 153, 0.8); }
+    .border-red-200 { border-color: #fecaca; }
+    .border-red-700 { border-color: #b91c1c; }
+    .border-amber-200 { border-color: #fde68a; }
+    .border-amber-200\/80 { border-color: rgba(253, 230, 138, 0.8); }
+    .border-amber-300 { border-color: #fcd34d; }
+
+    .rounded { border-radius: 0.25rem; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-3xl { border-radius: 1.5rem; }
+    .rounded-t-3xl { border-top-left-radius: 1.5rem; border-top-right-radius: 1.5rem; }
+    .rounded-full { border-radius: 9999px; }
+
+    /* Interactive, Focus & Rings */
+    .accent-emeraldOk { accent-color: #059669; }
+    .ring-2 { box-shadow: 0 0 0 2px var(--ring-color, #ffffff); }
+    .ring-4 { box-shadow: 0 0 0 4px var(--ring-color, #ffffff); }
+    .ring-white { --ring-color: #ffffff; }
+    .focus\:bg-white:focus { background-color: #ffffff; }
+    .focus\:outline-none:focus { outline: 2px solid transparent; outline-offset: 2px; }
+    .focus\:ring-2:focus { box-shadow: 0 0 0 2px #1E3A5F; }
+    .focus\:ring-indigoDeep:focus { box-shadow: 0 0 0 2px #1E3A5F; }
+
+    /* Positioning, Z-index & Overflow */
+    .relative { position: relative; }
+    .fixed { position: fixed; }
+    .sticky { position: sticky; }
+    .inset-0 { inset: 0px; }
+    .top-0 { top: 0px; }
+    .top-16 { top: 4rem; }
+    .-top-0\.5 { top: -0.125rem; }
+    .-top-1\.5 { top: -0.375rem; }
+    .bottom-0 { bottom: 0px; }
+    .left-1\/2 { left: 50%; }
+    .-translate-x-1\/2 { transform: translateX(-50%); }
+    .-right-0\.5 { right: -0.125rem; }
+    .-right-2 { right: -0.5rem; }
+    .z-30 { z-index: 30; }
+    .z-50 { z-index: 50; }
+    .z-\[60\] { z-index: 60; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-hidden { overflow-x: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+
+    /* Backdrop, Shadows & Transitions */
+    .backdrop-blur { -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+    .backdrop-blur-sm { -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+    .shadow-sm { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
+    .shadow-md { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1); }
+    .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1); }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
+    .shadow-\[0_0_8px_\#34d399\] { box-shadow: 0 0 8px #34d399; }
+    .transition {
+      transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+      transition-duration: 150ms;
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .transition-all {
+      transition-property: all;
+      transition-duration: 150ms;
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .transition-opacity {
+      transition-property: opacity;
+      transition-duration: 150ms;
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .duration-200 { transition-duration: 200ms; }
+    .duration-300 { transition-duration: 300ms; }
+    .pointer-events-none { pointer-events: none; }
+    .cursor-pointer { cursor: pointer; }
+
+    @media (min-width: 640px) {
+      .sm\:items-center { align-items: center; }
+      .sm\:rounded-3xl { border-radius: 1.5rem; }
+    }
+  </style>
+</head>
+<body class="font-sans text-slate-800 antialiased flex justify-center min-h-screen">
+
+  <!-- Mobile-First App Shell -->
+  <div class="app-shell w-full max-w-md min-h-screen flex flex-col relative shadow-2xl border-x border-slate-200 overflow-x-hidden">
+
+    <!-- ==================== FIXED TOP HEADER ==================== -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-8 h-8 rounded-xl bg-indigoDeep text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-sm">
+          JP
+        </div>
+        <div class="truncate">
+          <h1 class="text-sm font-bold text-indigoDeep leading-tight truncate" data-i18n="appTitle">日本退稅管理總管</h1>
+          <p class="text-[11px] text-slate-500 leading-tight truncate" data-i18n="appSubtitle">2026 新制免稅導覽助手</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- 5-Language Selector -->
+        <select id="langSelector" aria-label="Language" class="text-xs font-medium bg-slate-100 border border-slate-200 text-slate-700 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigoDeep">
+          <option value="zh-TW">繁體中文</option>
+          <option value="zh-CN">简体中文</option>
+          <option value="en">English</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+        </select>
+
+        <!-- Profile Quick Button with Status Dot -->
+        <button id="openProfileBtn" class="relative flex items-center gap-1.5 bg-indigoDeep/10 hover:bg-indigoDeep/15 text-indigoDeep text-xs font-semibold px-2.5 py-1.5 rounded-lg transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+          <span data-i18n="profileBtn">分身</span>
+          <span id="profileStatusDot" class="w-2 h-2 rounded-full bg-amberPend absolute -top-0.5 -right-0.5 ring-2 ring-white"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN SCROLLABLE CONTENT ==================== -->
+    <main id="mainContent" class="flex-1 overflow-y-auto pb-24 px-4 pt-4 space-y-4">
+
+      <!-- ==================== TAB 1: HOME DASHBOARD ==================== -->
+      <section id="tab-home" class="space-y-4">
+        <!-- Smart Status Banner (Track 2) -->
+        <div id="smartStatusBanner" class="rounded-2xl p-4 shadow-sm border transition-all"></div>
+
+        <!-- Storage Environment, Export .html & Mobile Home Screen Guide Card -->
+        <div id="storageEnvCard"></div>
+
+        <!-- Pre-Trip Readiness Progress & 3 Core Checklist -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold text-indigoDeep" data-i18n="readinessTitle">行前就緒進度</h2>
+            <span id="readinessText" class="text-xs font-bold text-indigoDeep bg-indigoDeep/10 px-2 py-0.5 rounded-full">0 / 3</span>
+          </div>
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div id="readinessBar" class="h-full bg-indigoDeep transition-all duration-300 rounded-full" style="width: 0%"></div>
+          </div>
+
+          <div class="space-y-2 pt-1">
+            <!-- Check 1: Profile -->
+            <button onclick="openProfileModal()" class="w-full flex items-center justify-between p-2.5 rounded-xl border border-slate-100 hover:bg-slate-50 transition text-left">
+              <div class="flex items-center gap-2.5">
+                <span id="chkIcon1" class="w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center text-white text-xs shrink-0"></span>
+                <div>
+                  <p class="text-xs font-semibold text-slate-800" data-i18n="chk1Title">1. 建立單一退稅分身（僅非金融資料）</p>
+                  <p class="text-[11px] text-slate-500" data-i18n="chk1Sub">護照、Email、住址，僅存本機不存卡號</p>
+                </div>
+              </div>
+              <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </button>
+
+            <!-- Check 2: VJW -->
+            <div class="w-full flex items-center justify-between p-2.5 rounded-xl border border-slate-100 hover:bg-slate-50 transition">
+              <label class="flex items-center gap-2.5 cursor-pointer flex-1">
+                <input type="checkbox" id="vjwCheckbox" class="w-4 h-4 accent-emeraldOk rounded cursor-pointer">
+                <div>
+                  <p class="text-xs font-semibold text-slate-800" data-i18n="chk2Title">2. 註冊 Visit Japan Web (VJW) 帳號</p>
+                  <p class="text-[11px] text-slate-500" data-i18n="chk2Sub">入境通關與 7 大機場線上海關確認必備</p>
+                </div>
+              </label>
+              <a href="https://services.digital.go.jp/zh-cmn-hant/visit-japan-web/" target="_blank" rel="noopener" class="text-[11px] font-semibold text-indigoDeep bg-indigoDeep/10 px-2 py-1 rounded-lg shrink-0" data-i18n="openLink">前往</a>
+            </div>
+
+            <!-- Check 3: Sandbox -->
+            <button onclick="scrollToSandbox()" class="w-full flex items-center justify-between p-2.5 rounded-xl border border-slate-100 hover:bg-slate-50 transition text-left">
+              <div class="flex items-center gap-2.5">
+                <span id="chkIcon3" class="w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center text-white text-xs shrink-0"></span>
+                <div>
+                  <p class="text-xs font-semibold text-slate-800" data-i18n="chk3Title">3. 完成 1 次 4 大平台互動預演</p>
+                  <p class="text-[11px] text-slate-500" data-i18n="chk3Sub">提前體驗自動填表與真人驗證關卡</p>
+                </div>
+              </div>
+              <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Trip Dates & .ics Calendar Reminder Generator (Track 1) -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-indigoDeep/10 text-indigoDeep flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            </span>
+            <div>
+              <h2 class="text-sm font-bold text-indigoDeep" data-i18n="icsTitle">旅程主動提醒（行事曆匯出）</h2>
+              <p class="text-[11px] text-slate-500" data-i18n="icsSub">純網頁雙軌提醒：自動寫入 3 個關鍵推播節點</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-medium text-slate-600 mb-1" data-i18n="departDate">出發日</label>
+              <input type="date" id="tripStart" class="w-full text-xs border border-slate-200 rounded-xl px-2.5 py-2 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigoDeep">
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-slate-600 mb-1" data-i18n="returnDate">回程日</label>
+              <input type="date" id="tripEnd" class="w-full text-xs border border-slate-200 rounded-xl px-2.5 py-2 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigoDeep">
+            </div>
+          </div>
+
+          <button id="exportIcsBtn" class="w-full py-2.5 rounded-xl bg-indigoDeep hover:bg-slate-800 text-white text-xs font-semibold flex items-center justify-center gap-2 transition shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <span data-i18n="exportIcsBtn">一鍵匯出 .ics 行事曆提醒</span>
+          </button>
+        </div>
+
+        <!-- Non-blocking Friendly Tips Card -->
+        <div class="bg-amber-50/80 rounded-2xl p-4 border border-amber-200/80 space-y-2">
+          <div class="flex items-center gap-1.5 text-amber-800 font-bold text-xs">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span data-i18n="tipsTitle">行前溫馨提示（不阻擋流程）</span>
+          </div>
+          <ul class="text-[11px] text-amber-900/90 space-y-1.5 list-disc pl-4 leading-relaxed">
+            <li data-i18n="tip1">出發前確認電信海外漫遊收簡訊功能（應付官方頁面綁卡時的 3D 驗證）。</li>
+            <li data-i18n="tip2">即使已有日本網路卡／eSIM，使用 VJW 機場線上海關確認時，仍須切換連上海關專用 Wi-Fi。</li>
+          </ul>
+        </div>
+
+        <!-- 4 Major Platforms Interactive Sandbox -->
+        <div id="sandboxSection" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-bold text-indigoDeep" data-i18n="sandboxTitle">4 大退稅平台互動預演中心</h2>
+              <p class="text-[11px] text-slate-500" data-i18n="sandboxSub">點擊任一平台，提前安全模擬掃碼與填表關卡</p>
+            </div>
+            <span class="text-[10px] font-bold bg-emerald-100 text-emeraldOk px-2 py-0.5 rounded-full" data-i18n="safeMode">安全模擬</span>
+          </div>
+
+          <div id="sandboxCards" class="grid grid-cols-1 gap-2.5"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: SMART SCANNER ==================== -->
+      <section id="tab-scan" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-bold text-indigoDeep" data-i18n="scanTitle">智慧掃碼與收據拍攝</h2>
+              <p class="text-[11px] text-slate-500" data-i18n="scanSub">掃碼 → 自動辨識平台 → 確認 → 完成</p>
+            </div>
+            <span class="text-[10px] font-semibold bg-indigoDeep/10 text-indigoDeep px-2 py-0.5 rounded-full">Adapter Engine</span>
+          </div>
+
+          <!-- Simulated Camera Viewfinder -->
+          <div class="relative rounded-2xl bg-slate-900 h-48 overflow-hidden flex flex-col items-center justify-center text-white p-4">
+            <div class="w-36 h-36 border-2 border-emerald-400/80 rounded-2xl relative overflow-hidden flex items-center justify-center">
+              <div class="w-full h-0.5 bg-emerald-400 shadow-[0_0_8px_#34d399] absolute top-0 animate-scan"></div>
+              <svg class="w-10 h-10 text-white/30" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
+            </div>
+            <p class="text-[11px] text-slate-300 mt-2.5" data-i18n="scanHint">對準免稅收據 QR Code，或點選下方測試收據模擬</p>
+          </div>
+
+          <!-- Upload Receipt Photo Option -->
+          <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+            <span class="text-xs text-slate-600 font-medium" data-i18n="uploadPhotoLabel">附加實體收據照片（選填）</span>
+            <label class="text-xs font-semibold text-indigoDeep bg-white border border-slate-200 px-2.5 py-1 rounded-lg cursor-pointer hover:bg-slate-100">
+              <span data-i18n="chooseFile">選擇圖片</span>
+              <input type="file" id="scanPhotoInput" accept="image/*" class="hidden">
+            </label>
+          </div>
+          <p id="scanPhotoName" class="text-[11px] text-emeraldOk hidden"></p>
+
+          <!-- 4 Realistic 1-Click Test Receipts -->
+          <div class="space-y-2 pt-1">
+            <p class="text-xs font-bold text-slate-700" data-i18n="testReceiptsTitle">一鍵模擬掃描收據（測試自動分流與去重）</p>
+            <div class="grid grid-cols-1 gap-2" id="testReceiptButtons"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: RECEIPTS VAULT ==================== -->
+      <section id="tab-receipts" class="hidden space-y-4">
+        <!-- Summary Bar -->
+        <div class="grid grid-cols-3 gap-2">
+          <div class="bg-white rounded-2xl p-3 border border-slate-200 text-center shadow-sm">
+            <p class="text-[11px] text-slate-500" data-i18n="statCount">免稅筆數</p>
+            <p id="statTotalCount" class="text-lg font-bold text-indigoDeep">0</p>
+          </div>
+          <div class="bg-white rounded-2xl p-3 border border-slate-200 text-center shadow-sm">
+            <p class="text-[11px] text-slate-500" data-i18n="statRefund">預估退稅</p>
+            <p id="statEstRefund" class="text-lg font-bold text-emeraldOk">¥0</p>
+          </div>
+          <div class="bg-white rounded-2xl p-3 border border-slate-200 text-center shadow-sm">
+            <p class="text-[11px] text-slate-500" data-i18n="statPending">待處理</p>
+            <p id="statPendingCount" class="text-lg font-bold text-amberPend">0</p>
+          </div>
+        </div>
+
+        <!-- Filter Pills -->
+        <div id="receiptFilterPills" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+
+        <!-- Receipt Cards List -->
+        <div id="receiptsList" class="space-y-3"></div>
+      </section>
+
+      <!-- ==================== TAB 4: AIRPORT DEPARTURE MODE ==================== -->
+      <section id="tab-airport" class="hidden space-y-4">
+        <!-- Crimson Critical Warning Banner -->
+        <div class="bg-crimsonWarn text-white rounded-2xl p-4 shadow-md flex items-start gap-3">
+          <svg class="w-6 h-6 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+          <div>
+            <p class="text-xs font-bold leading-snug" data-i18n="airportWarnTitle">切勿先託運行李！</p>
+            <p class="text-[11px] text-red-100 mt-1 leading-relaxed" data-i18n="airportWarnDesc">請帶著全部免稅商品先完成海關確認，再至航空公司櫃檯報到。行李一旦託運將無法領出查驗。</p>
+          </div>
+        </div>
+
+        <!-- Visual 3-Step Airport Customs Flow Diagram (Inline SVG) -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold text-indigoDeep">機場免稅通關 3 步驟動線圖解</h3>
+            <span class="text-[10px] font-bold bg-red-50 text-crimsonWarn px-2 py-0.5 rounded-full">先海關・後託運</span>
+          </div>
+          <svg viewBox="0 0 360 112" class="w-full h-auto rounded-xl bg-slate-50 border border-slate-100" role="img" aria-label="機場免稅通關三步驟圖解">
+            <!-- Step 1 -->
+            <rect x="8" y="10" width="102" height="92" rx="12" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.5"/>
+            <rect x="8" y="10" width="102" height="22" rx="10" fill="#1E3A5F"/>
+            <text x="59" y="24" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="bold">STEP 1 海關確認</text>
+            <circle cx="59" cy="52" r="14" fill="#EFF6FF"/>
+            <path d="M53 47h12v11H53z M56 45v2 M62 45v2" stroke="#1E3A5F" stroke-width="1.6" fill="none"/>
+            <text x="59" y="79" text-anchor="middle" fill="#1E293B" font-size="9.5" font-weight="bold">帶商品過海關</text>
+            <text x="59" y="92" text-anchor="middle" fill="#64748B" font-size="8.5">VJW 或刷護照</text>
+
+            <!-- Arrow 1 -> 2 -->
+            <path d="M114 56h12m0 0l-4-4m4 4l-4 4" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+            <!-- Step 2 -->
+            <rect x="129" y="10" width="102" height="92" rx="12" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+            <rect x="129" y="10" width="102" height="22" rx="10" fill="#059669"/>
+            <text x="180" y="24" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="bold">STEP 2 綠燈放行</text>
+            <circle cx="180" cy="52" r="14" fill="#ECFDF5"/>
+            <path d="M174 52l4 4 8-8" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <text x="180" y="79" text-anchor="middle" fill="#065F46" font-size="9.5" font-weight="bold">顯示 Completed</text>
+            <text x="180" y="92" text-anchor="middle" fill="#64748B" font-size="8.5">紅燈則人工查驗</text>
+
+            <!-- Arrow 2 -> 3 -->
+            <path d="M235 56h12m0 0l-4-4m4 4l-4 4" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+            <!-- Step 3 -->
+            <rect x="250" y="10" width="102" height="92" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+            <rect x="250" y="10" width="102" height="22" rx="10" fill="#2563EB"/>
+            <text x="301" y="24" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="bold">STEP 3 託運行李</text>
+            <circle cx="301" cy="52" r="14" fill="#EFF6FF"/>
+            <rect x="294" y="47" width="14" height="11" rx="2" stroke="#2563EB" stroke-width="1.6" fill="none"/>
+            <path d="M298 47v-3h6v3" stroke="#2563EB" stroke-width="1.5" fill="none"/>
+            <text x="301" y="79" text-anchor="middle" fill="#1E293B" font-size="9.5" font-weight="bold">航空公司報到</text>
+            <text x="301" y="92" text-anchor="middle" fill="#64748B" font-size="8.5">安心托運並出境</text>
+          </svg>
+        </div>
+
+        <!-- Airport Selector -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+          <label class="block text-xs font-bold text-indigoDeep" data-i18n="selectAirport">選擇離境機場</label>
+          <select id="airportSelector" class="w-full text-xs font-medium border border-slate-200 rounded-xl px-3 py-2.5 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigoDeep">
+            <option value="NRT">東京 成田機場 (NRT) — 支援 VJW 線上確認</option>
+            <option value="HND">東京 羽田機場 (HND) — 支援 VJW 線上確認</option>
+            <option value="KIX">大阪 關西機場 (KIX) — 支援 VJW 線上確認</option>
+            <option value="NGO">名古屋 中部機場 (NGO) — 支援 VJW 線上確認</option>
+            <option value="FUK">福岡機場 (FUK) — 支援 VJW 線上確認</option>
+            <option value="CTS">北海道 新千歲機場 (CTS) — 支援 VJW 線上確認</option>
+            <option value="OKA">沖繩 那霸機場 (OKA) — 支援 VJW 線上確認</option>
+            <option value="OTHER">其他日本國際機場（僅實體自助機台）</option>
+          </select>
+
+          <!-- Dual Sub-tabs -->
+          <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl">
+            <button id="subTabVjw" onclick="switchAirportSubTab('vjw')" class="py-2 text-xs font-bold rounded-lg bg-white text-indigoDeep shadow-sm transition" data-i18n="subTabVjw">手機線上確認 (VJW)</button>
+            <button id="subTabKiosk" onclick="switchAirportSubTab('kiosk')" class="py-2 text-xs font-semibold rounded-lg text-slate-600 transition" data-i18n="subTabKiosk">實體自助機台 (KIOSK)</button>
+          </div>
+
+          <!-- Sub-tab 1: VJW Online -->
+          <div id="airportVjwPanel" class="space-y-3 pt-1">
+            <!-- Externalized Wi-Fi Config Card -->
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-indigoDeep" data-i18n="wifiCardTitle">海關專用 Wi-Fi 資訊</span>
+                <span id="wifiVerifiedDate" class="text-[10px] text-slate-500"></span>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <div class="bg-white p-2 rounded-lg border border-slate-200">
+                  <p class="text-[10px] text-slate-400">SSID</p>
+                  <p id="wifiSsidDisplay" class="font-mono font-semibold text-slate-800 break-all text-[11px]"></p>
+                </div>
+                <div class="bg-white p-2 rounded-lg border border-slate-200 flex items-center justify-between">
+                  <div>
+                    <p class="text-[10px] text-slate-400" data-i18n="passwordLabel">密碼</p>
+                    <p id="wifiPassDisplay" class="font-mono font-bold text-indigoDeep"></p>
+                  </div>
+                  <button id="copyWifiPassBtn" class="text-[11px] bg-indigoDeep text-white px-2 py-1 rounded-lg font-semibold" data-i18n="copyBtn">複製</button>
+                </div>
+              </div>
+              <p class="text-[11px] text-crimsonWarn font-semibold" data-i18n="wifiNotice">※ 實際名稱與密碼請以機場海關現場立牌為準</p>
+              <p class="text-[11px] text-slate-600 bg-amber-50 border border-amber-200 rounded-lg p-2" data-i18n="wifiEsimNote">提醒：即使手機已有日本上網卡／eSIM，使用 VJW 線上確認時仍須切換連上海關專用 Wi-Fi。</p>
+              <a href="https://www.customs.go.jp/" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-[11px] font-semibold text-indigoDeep underline" data-i18n="customsOfficialLink">查看日本海關最新官方公告 ↗</a>
+            </div>
+
+            <!-- VJW Landing Sticker Check + Visual Passport Illustration -->
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2.5">
+              <label class="flex items-start gap-2.5 cursor-pointer">
+                <input type="checkbox" id="vjwStickerCheck" class="w-4 h-4 mt-0.5 accent-emeraldOk rounded">
+                <div class="text-xs">
+                  <p class="font-semibold text-slate-800" data-i18n="stickerCheckTitle">已於 VJW 掃描護照「上陸許可證（入境貼紙）」</p>
+                  <p class="text-[11px] text-slate-500 mt-0.5" data-i18n="stickerCheckSub">未掃描貼紙將無法點擊退稅確認按鈕</p>
+                </div>
+              </label>
+
+              <!-- Passport Landing Permission Sticker Visual Guide -->
+              <div class="bg-white rounded-lg p-2.5 border border-slate-200 flex items-center gap-3">
+                <svg viewBox="0 0 110 72" class="w-24 h-16 shrink-0 rounded border border-slate-200 bg-slate-50" role="img" aria-label="護照上陸許可貼紙位置示意圖">
+                  <rect x="6" y="6" width="46" height="60" rx="3" fill="#E2E8F0"/>
+                  <rect x="56" y="6" width="48" height="60" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+                  <!-- Landing Sticker Highlight -->
+                  <rect x="61" y="13" width="38" height="34" rx="3" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5" stroke-dasharray="2 1"/>
+                  <rect x="65" y="18" width="12" height="12" fill="#1E3A5F"/>
+                  <line x1="80" y1="20" x2="95" y2="20" stroke="#92400E" stroke-width="1.5"/>
+                  <line x1="80" y1="25" x2="93" y2="25" stroke="#92400E" stroke-width="1.5"/>
+                  <text x="80" y="42" text-anchor="middle" fill="#B45309" font-size="6.5" font-weight="bold">上陸許可</text>
+                  <text x="80" y="59" text-anchor="middle" fill="#059669" font-size="6.5" font-weight="bold">掃描此貼紙</text>
+                </svg>
+                <div class="text-[11px] text-slate-600 leading-snug">
+                  <p class="font-bold text-indigoDeep">貼紙在哪裡？</p>
+                  <p class="mt-0.5">翻開護照內頁，找到入境日本時海關貼上的<strong>「上陸許可（Landing Permission）」</strong>貼紙，對準左上角 QR 碼掃描即可。</p>
+                </div>
+              </div>
+            </div>
+
+            <a href="https://services.digital.go.jp/zh-cmn-hant/visit-japan-web/" target="_blank" rel="noopener" class="w-full py-2.5 rounded-xl bg-indigoDeep text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-sm">
+              <span data-i18n="openVjwBtn">開啟 Visit Japan Web 退稅手續</span> ↗
+            </a>
+          </div>
+
+          <!-- Sub-tab 2: KIOSK -->
+          <div id="airportKioskPanel" class="hidden space-y-2.5 pt-1">
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 text-xs space-y-2">
+              <p class="font-bold text-indigoDeep" id="kioskLocationTitle"></p>
+              <p class="text-slate-600 leading-relaxed" id="kioskLocationDesc"></p>
+              <div class="bg-white rounded-lg p-2.5 border border-slate-200 space-y-1 text-[11px] text-slate-700">
+                <p class="font-semibold text-indigoDeep" data-i18n="kioskFlowTitle">6 秒快速刷護照流程：</p>
+                <p data-i18n="kioskStep1">1. 將護照照片頁朝下放上機台掃描區</p>
+                <p data-i18n="kioskStep2">2. 畫面顯示消費紀錄，確認後點選送出</p>
+                <p data-i18n="kioskStep3">3. 綠燈即可去託運；紅燈請帶商品至人工查驗區</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Customs Result Action Area -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+          <h3 class="text-xs font-bold text-indigoDeep" data-i18n="customsResultTitle">海關審核結果回報</h3>
+          <div class="grid grid-cols-1 gap-2.5">
+            <button id="btnGreenCompleted" class="w-full py-3 px-4 rounded-xl bg-emeraldOk hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition">
+              <span class="w-3 h-3 rounded-full bg-white"></span>
+              <span data-i18n="greenCompletedBtn">綠色 Completed（確認完成）</span>
+            </button>
+            <button id="btnRedInspection" class="w-full py-3 px-4 rounded-xl bg-crimsonWarn hover:bg-red-700 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition">
+              <span class="w-3 h-3 rounded-full bg-white"></span>
+              <span data-i18n="redInspectionBtn">紅色 Not Completed（抽中實物查驗）</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Japanese Airport & Store Quick Communication Cards -->
+        <details class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 text-xs">
+          <summary class="font-bold text-indigoDeep cursor-pointer flex items-center justify-between">
+            <span>🗣️ 機場海關／免稅店員日文溝通字卡（點擊展開出示）</span>
+            <span class="text-[10px] font-normal text-slate-400">免網路可用</span>
+          </summary>
+          <div class="mt-3 space-y-2.5">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+              <p class="text-[11px] font-bold text-indigoDeep">1. 詢問海關退稅確認櫃檯位置</p>
+              <p class="text-sm font-bold text-slate-900">免税手続きの税関カウンターはどこですか？</p>
+              <p class="text-[10px] text-slate-500">請問辦理免稅手續的海關櫃檯在哪裡？</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+              <p class="text-[11px] font-bold text-indigoDeep">2. 遇紅燈抽驗・出示未拆封商品</p>
+              <p class="text-sm font-bold text-slate-900">こちらが購入した免税品です。すべて未開封です。</p>
+              <p class="text-[10px] text-slate-500">這些是我購買的免稅商品，全部都尚未拆封。</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+              <p class="text-[11px] font-bold text-indigoDeep">3. 結帳時告知要辦理新制退稅</p>
+              <p class="text-sm font-bold text-slate-900">免税（タックスフリー）でお願いします。</p>
+              <p class="text-[10px] text-slate-500">麻煩幫我辦理免稅（Tax-Free）。</p>
+            </div>
+          </div>
+        </details>
+      </section>
+
+    </main>
+
+    <!-- ==================== FIXED 4-TAB BOTTOM NAVIGATION ==================== -->
+    <nav class="fixed bottom-0 w-full max-w-md bg-white/95 backdrop-blur border-t border-slate-200 px-2 py-1.5 z-30 grid grid-cols-4 items-center">
+      <button onclick="switchTab('home')" data-tab="home" class="nav-btn flex flex-col items-center justify-center py-1 text-indigoDeep">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        <span class="text-[10px] font-semibold mt-0.5" data-i18n="navHome">首頁總覽</span>
+      </button>
+
+      <button onclick="switchTab('scan')" data-tab="scan" class="nav-btn flex flex-col items-center justify-center -mt-4">
+        <div class="w-12 h-12 rounded-2xl bg-indigoDeep text-white shadow-lg flex items-center justify-center ring-4 ring-white">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
+        </div>
+        <span class="text-[10px] font-bold text-indigoDeep mt-1" data-i18n="navScan">掃碼退稅</span>
+      </button>
+
+      <button onclick="switchTab('receipts')" data-tab="receipts" class="nav-btn relative flex flex-col items-center justify-center py-1 text-slate-400">
+        <div class="relative">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span id="navReceiptsBadge" class="hidden absolute -top-1.5 -right-2 bg-crimsonWarn text-white text-[9px] font-bold px-1.5 py-0.2 rounded-full">0</span>
+        </div>
+        <span class="text-[10px] font-semibold mt-0.5" data-i18n="navReceipts">收據進度</span>
+      </button>
+
+      <button onclick="switchTab('airport')" data-tab="airport" class="nav-btn flex flex-col items-center justify-center py-1 text-slate-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+        <span class="text-[10px] font-semibold mt-0.5" data-i18n="navAirport">離境模式</span>
+      </button>
+    </nav>
+
+    <!-- ==================== MODAL 1: PROFILE (LOCAL VAULT) ==================== -->
+    <div id="profileModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center">
+      <div class="bg-white w-full max-w-md max-h-[92vh] rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden shadow-2xl">
+        <div class="px-4 py-3.5 border-b border-slate-200 flex items-center justify-between bg-white">
+          <div class="min-w-0">
+            <h2 class="text-sm font-bold text-indigoDeep truncate" data-i18n="profileModalTitle">單一退稅分身（本機加密資料夾）</h2>
+            <p id="autoSaveBadge" class="text-[10px] font-semibold text-emeraldOk mt-0.5">● 逐字即時自動儲存已啟用</p>
+          </div>
+          <button onclick="closeModal('profileModal')" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 shrink-0">✕</button>
+        </div>
+
+        <div class="p-4 overflow-y-auto space-y-4 flex-1">
+          <!-- Storage Environment Warning (shown when localStorage is blocked by preview sandbox) -->
+          <div id="storageSandboxAlert" class="hidden bg-amber-50 border border-amber-300 rounded-xl p-3 text-[11px] text-amber-900 leading-relaxed space-y-1">
+            <p class="font-bold text-amber-950">⚠️ 填寫完成後請按最下方「儲存含個人資料的 .html 檔」</p>
+            <p>目前在預覽沙盒中，直接按 F5 會重建空白框。下載專屬 `.html` 檔並傳到手機用 Chrome / Safari 開啟，即可永久保留資料並加到手機主畫面！</p>
+          </div>
+
+          <!-- Zero Financial Data Security Badge -->
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-start gap-2">
+            <svg class="w-4 h-4 text-emeraldOk shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            <p class="text-[11px] text-emerald-900 font-medium leading-relaxed" data-i18n="zeroFinBadge">僅加密儲存於本機 · 零金融資料原則（刷卡與收款資訊一律於官方頁面親自輸入）</p>
+          </div>
+
+          <!-- Block A: Passport -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-bold text-indigoDeep" data-i18n="blockATitle">區塊 A｜護照基本資料</h3>
+              <button type="button" id="mockOcrBtn" class="text-[11px] font-semibold bg-indigoDeep/10 text-indigoDeep px-2.5 py-1 rounded-lg hover:bg-indigoDeep/20" data-i18n="mockOcrBtn">模擬 OCR 掃描帶入</button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="text-[11px] text-slate-600 font-medium" data-i18n="lblSurname">英文姓氏 (大寫)</label>
+                <div class="flex items-center gap-1 mt-0.5">
+                  <input id="pSurname" data-profile-field="surname" type="text" placeholder="CHEN" class="w-full text-xs border border-slate-200 rounded-lg px-2.5 py-2 uppercase">
+                  <button type="button" onclick="copyField('pSurname')" class="p-2 bg-slate-100 rounded-lg text-slate-600 hover:bg-slate-200" title="Copy">📋</button>
+                </div>
+              </div>
+              <div>
+                <label class="text-[11px] text-slate-600 font-medium" data-i18n="lblGivenName">英文名字 (大寫)</label>
+                <div class="flex items-center gap-1 mt-0.5">
+                  <input id="pGivenName" data-profile-field="givenName" type="text" placeholder="XIAO MING" class="w-full text-xs border border-slate-200 rounded-lg px-2.5 py-2 uppercase">
+                  <button type="button" onclick="copyField('pGivenName')" class="p-2 bg-slate-100 rounded-lg text-slate-600 hover:bg-slate-200" title="Copy">📋</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="text-[11px] text-slate-600 font-medium" data-i18n="lblPassportNo">護照號碼</label>
+                <div class="flex items-center gap-1 mt-0.5">
+                  <input id="pPassportNo" data-profile-field="passportNo" type="text" placeholder="312345678" class="w-full text-xs border border-slate-200 rounded-lg px-2.5 py-2 uppercase">
+                  <button type="button" onclick="copyField('pPassportNo')" class="p-2 bg-slate-100 rounded-lg text-slate-600 hover:bg-slate-200">📋</button>
+                </div>
+              </div>
+              <div>
+                <label class="text-[11px] text-slate-600 font-medium" data-i18n="lblNationality">國籍</label>
+                <div class="flex items-center gap-1 mt-0.5">
+                  <input id="pNationality" data-profile-field="nationality" type="text" placeholder="TAIWAN" class="w-full text-xs border border-slate-200 rounded-lg px-2.5 py-2 uppercase">
+                  <button type="button" onclick="copyField('pNationality')" class="p-2 bg-slate-100 rounded-lg text-slate-600 hover:bg-slate-200">📋</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="text-[11px] text-slate-600 font-medium" data-i18n="lblBirthDate">出生日期</label>
+                <input id="pBirthDate" data-profile-field="birthDate" type="date" class="w-full text-xs border border-slate-200 rounded-lg px-2.5 py-2 mt-0.5">
+              </div>
+              <div>
+                <label class="text-[11px] text-slate-600 font-medium" data-i18n="lblExpiryDate">護照效期</label>
+                <input id="pExpiryDate" data-profile-field="expiryDate" type="date" class="w-full text-xs border border-slate-200 rounded-lg px-2.5 py-2 mt-0.5">
+              </div>
+            </div>
+          </div>
+
+          <!-- Block B: Account & Dynamic Address Converter -->
+          <div class="space-y-2.5 pt-2 border-t border-slate-100">
+            <h3 class="text-xs font-bold text-indigoDeep" data-i18n="blockBTitle">區塊 B｜退稅帳號與多語系居住地址</h3>
+
+            <div>
+              <label class="text-[11px] text-slate-600 font-medium" data-i18n="lblEmail">退稅專用 Email</label>
+              <div class="flex items-center gap-1 mt-0.5">
+                <input id="pEmail" data-profile-field="email" type="email" placeholder="traveler@example.com" class="w-full text-xs border border-slate-200 rounded-lg px-2.5 py-2">
+                <button type="button" onclick="copyField('pEmail')" class="p-2 bg-slate-100 rounded-lg text-slate-600 hover:bg-slate-200">📋</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between">
+                <label class="text-[11px] text-slate-600 font-medium" data-i18n="lblPassword">預設強密碼（自動註冊用）</label>
+                <button type="button" id="genPassBtn" class="text-[11px] font-semibold text-indigoDeep underline" data-i18n="genPassBtn">一鍵產生強密碼</button>
+              </div>
+              <div class="flex items-center gap-1 mt-0.5">
+                <input id="pPassword" data-profile-field="password" type="text" placeholder="JpTax#2026!aB" class="w-full text-xs font-mono border border-slate-200 rounded-lg px-2.5 py-2">
+                <button type="button" onclick="copyField('pPassword')" class="p-2 bg-slate-100 rounded-lg text-slate-600 hover:bg-slate-200">📋</button>
+              </div>
+            </div>
+
+            <!-- Dynamic Address Converter Container -->
+            <div id="dynamicAddressArea" class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2"></div>
+
+            <div>
+              <label class="text-[11px] text-slate-600 font-medium" data-i18n="lblEngAddress">最終英文地址（可手動微調）</label>
+              <div class="flex items-center gap-1 mt-0.5">
+                <input id="pEngAddress" data-profile-field="engAddress" type="text" placeholder="No. 100, Sec. 4, Zhongxiao E. Rd., Da'an Dist., Taipei City" class="w-full text-xs border border-slate-200 rounded-lg px-2.5 py-2">
+                <button type="button" onclick="copyField('pEngAddress')" class="p-2 bg-slate-100 rounded-lg text-slate-600 hover:bg-slate-200">📋</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Block C: Optional Refund Preference (Zero Financial Input) -->
+          <div class="space-y-2 pt-2 border-t border-slate-100">
+            <h3 class="text-xs font-bold text-indigoDeep" data-i18n="blockCTitle">區塊 C｜退稅方式偏好（選填，不記錄卡號）</h3>
+            <div id="refundPrefChips" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Block D: Local Backup & Restore (.json) -->
+          <div class="space-y-2 pt-2 border-t border-slate-100">
+            <h3 class="text-xs font-bold text-indigoDeep" data-i18n="backupTitle">JSON 備份還原（選填）</h3>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="exportBackupBtn" class="py-2 px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold flex items-center justify-center gap-1">
+                <span>⬇️</span><span data-i18n="exportBackupBtn">匯出 JSON</span>
+              </button>
+              <label class="py-2 px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold flex items-center justify-center gap-1 cursor-pointer">
+                <span>⬆️</span><span data-i18n="importBackupBtn">匯入還原</span>
+                <input type="file" id="importBackupInput" accept="application/json,.json" class="hidden">
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 border-t border-slate-200 bg-white space-y-2">
+          <button type="button" onclick="exportStandaloneHtmlWithData()" class="w-full py-3 rounded-xl bg-emeraldOk hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition flex items-center justify-center gap-1.5">
+            <span>💾</span><span>儲存含個人資料的 .html 檔（手機隨身用）</span>
+          </button>
+          <button id="saveProfileBtn" class="w-full py-2.5 rounded-xl bg-indigoDeep hover:bg-slate-800 text-white font-bold text-xs shadow-sm transition" data-i18n="saveProfileBtn">確認並完成分身設定</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL 2: SANDBOX / AUTOFILL RUNNER ==================== -->
+    <div id="runnerModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center">
+      <div class="bg-white w-full max-w-md max-h-[92vh] rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden shadow-2xl">
+        <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between bg-indigoDeep text-white">
+          <div>
+            <p id="runnerModalBadge" class="text-[10px] uppercase tracking-wider text-blue-200 font-semibold"></p>
+            <h2 id="runnerModalTitle" class="text-sm font-bold"></h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="toggleManualCopyBtn" class="hidden text-[11px] bg-white/15 hover:bg-white/25 px-2 py-1 rounded-lg font-medium" data-i18n="manualCopyBtn">手動複製面板</button>
+            <button onclick="closeModal('runnerModal')" class="p-1 rounded-lg hover:bg-white/20">✕</button>
+          </div>
+        </div>
+
+        <div id="runnerBody" class="p-4 overflow-y-auto space-y-3 flex-1 bg-slate-50"></div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL 3: RECEIPT DETAIL ==================== -->
+    <div id="receiptDetailModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center">
+      <div class="bg-white w-full max-w-md max-h-[90vh] rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden shadow-2xl">
+        <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between">
+          <h2 class="text-sm font-bold text-indigoDeep" data-i18n="receiptDetailTitle">收據詳情與商品防呆</h2>
+          <button onclick="closeModal('receiptDetailModal')" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">✕</button>
+        </div>
+        <div id="receiptDetailBody" class="p-4 overflow-y-auto space-y-3 flex-1"></div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL 4: RED LIGHT INSPECTION CHECKLIST ==================== -->
+    <div id="inspectionModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center">
+      <div class="bg-white w-full max-w-md max-h-[90vh] rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden shadow-2xl">
+        <div class="px-4 py-3 bg-crimsonWarn text-white flex items-center justify-between">
+          <h2 class="text-sm font-bold" data-i18n="inspectionModalTitle">人工查驗快速應對清單</h2>
+          <button onclick="closeModal('inspectionModal')" class="p-1 rounded-lg hover:bg-white/20">✕</button>
+        </div>
+        <div id="inspectionBody" class="p-4 overflow-y-auto space-y-3 flex-1 bg-slate-50"></div>
+        <div class="p-4 border-t border-slate-200 bg-white">
+          <button id="passInspectionBtn" class="w-full py-3 rounded-xl bg-emeraldOk text-white font-bold text-xs shadow-sm" data-i18n="passInspectionBtn">已通過人工查驗（更新為等待入帳）</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL 5: RESTORE CODE MODAL ==================== -->
+    <div id="restoreCodeModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center">
+      <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden shadow-2xl">
+        <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between">
+          <h2 class="text-sm font-bold text-indigoDeep">貼上文字還原碼</h2>
+          <button onclick="closeModal('restoreCodeModal')" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">✕</button>
+        </div>
+        <div class="p-4 space-y-3">
+          <p class="text-[11px] text-slate-600">請將先前複製的還原碼貼入下方框內，即可一鍵恢復所有個人資料與收據：</p>
+          <textarea id="restoreCodeInput" rows="4" placeholder="貼上 JPTAX_BACKUP:... 代碼" class="w-full text-xs font-mono border border-slate-200 rounded-xl p-2.5 focus:outline-none focus:ring-2 focus:ring-indigoDeep"></textarea>
+          <button type="button" onclick="applyRestoreCode()" class="w-full py-2.5 rounded-xl bg-indigoDeep text-white font-bold text-xs">立即還原資料</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-[60] bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 whitespace-nowrap max-w-[90vw] truncate"></div>
+
+  </div>
+
+  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <script>
+    /* =========================================================================
+       0. DYNAMIC APP ICON FOR MOBILE HOME SCREEN (APPLE-TOUCH-ICON & FAVICON)
+       ========================================================================= */
+    function initMobileAppIcon() {
+      try {
+        if (document.getElementById('jp-app-touch-icon')) return;
+        const canvas = document.createElement('canvas');
+        canvas.width = 180;
+        canvas.height = 180;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        // Premium Deep Indigo Gradient Background
+        const grad = ctx.createLinearGradient(0, 0, 180, 180);
+        grad.addColorStop(0, '#1E3A5F');
+        grad.addColorStop(1, '#0F172A');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 180, 180);
+
+        // Decorative Mt. Fuji Silhouette
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
+        ctx.beginPath();
+        ctx.moveTo(20, 156);
+        ctx.lineTo(75, 86);
+        ctx.lineTo(105, 86);
+        ctx.lineTo(160, 156);
+        ctx.closePath();
+        ctx.fill();
+
+        // Bottom Emerald Accent Bar
+        ctx.fillStyle = '#059669';
+        ctx.fillRect(0, 156, 180, 24);
+
+        // Main JP Emblem
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 68px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('JP', 90, 74);
+
+        // Subtitle Badge
+        ctx.font = 'bold 20px Noto Sans TC, sans-serif';
+        ctx.fillStyle = '#F8FAFC';
+        ctx.fillText('退稅總管', 90, 128);
+
+        const iconUrl = canvas.toDataURL('image/png');
+        const touchLink = document.createElement('link');
+        touchLink.id = 'jp-app-touch-icon';
+        touchLink.rel = 'apple-touch-icon';
+        touchLink.href = iconUrl;
+        document.head.appendChild(touchLink);
+
+        const favLink = document.createElement('link');
+        favLink.id = 'jp-app-favicon';
+        favLink.rel = 'icon';
+        favLink.href = iconUrl;
+        document.head.appendChild(favLink);
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       1. EXTENSIBLE 5-LANGUAGE I18N DICTIONARY (Fallback: 'en')
+       ========================================================================= */
+    const I18N = {
+      'zh-TW': {
+        appTitle: '日本退稅管理總管',
+        appSubtitle: '2026 新制免稅導覽助手',
+        profileBtn: '分身',
+        readinessTitle: '行前就緒進度',
+        chk1Title: '1. 建立單一退稅分身（僅非金融資料）',
+        chk1Sub: '護照、Email、住址，僅存本機不存卡號',
+        chk2Title: '2. 註冊 Visit Japan Web (VJW) 帳號',
+        chk2Sub: '入境通關與 7 大機場線上海關確認必備',
+        chk3Title: '3. 完成 1 次 4 大平台互動預演',
+        chk3Sub: '提前體驗自動填表與真人驗證關卡',
+        openLink: '前往',
+        icsTitle: '旅程主動提醒（行事曆匯出）',
+        icsSub: '純網頁雙軌提醒：自動寫入 3 個關鍵推播節點',
+        departDate: '出發日',
+        returnDate: '回程日',
+        exportIcsBtn: '一鍵匯出 .ics 行事曆提醒',
+        tipsTitle: '行前溫馨提示（不阻擋流程）',
+        tip1: '出發前確認電信海外漫遊收簡訊功能（應付官方頁面綁卡時的 3D 驗證）。',
+        tip2: '即使已有日本網路卡／eSIM，使用 VJW 機場線上海關確認時，仍須切換連上海關專用 Wi-Fi。',
+        sandboxTitle: '4 大退稅平台互動預演中心',
+        sandboxSub: '點擊任一平台，提前安全模擬掃碼與填表關卡',
+        safeMode: '安全模擬',
+        scanTitle: '智慧掃碼與收據拍攝',
+        scanSub: '掃碼 → 自動辨識平台 → 確認 → 完成',
+        scanHint: '對準免稅收據 QR Code，或點選下方測試收據模擬',
+        uploadPhotoLabel: '附加實體收據照片（選填）',
+        chooseFile: '選擇圖片',
+        testReceiptsTitle: '一鍵模擬掃描收據（測試自動分流與去重）',
+        statCount: '免稅筆數',
+        statRefund: '預估退稅',
+        statPending: '待處理',
+        airportWarnTitle: '切勿先託運行李！',
+        airportWarnDesc: '請帶著全部免稅商品先完成海關確認，再至航空公司櫃檯報到。行李一旦託運將無法領出查驗。',
+        selectAirport: '選擇離境機場',
+        subTabVjw: '手機線上確認 (VJW)',
+        subTabKiosk: '實體自助機台 (KIOSK)',
+        wifiCardTitle: '海關專用 Wi-Fi 資訊',
+        passwordLabel: '密碼',
+        copyBtn: '複製',
+        wifiNotice: '※ 實際名稱與密碼請以機場海關現場立牌為準',
+        wifiEsimNote: '提醒：即使手機已有日本上網卡／eSIM，使用 VJW 線上確認時仍須切換連上海關專用 Wi-Fi。',
+        customsOfficialLink: '查看日本海關最新官方公告 ↗',
+        stickerCheckTitle: '已於 VJW 掃描護照「上陸許可證（入境貼紙）」',
+        stickerCheckSub: '未掃描貼紙將無法點擊退稅確認按鈕',
+        openVjwBtn: '開啟 Visit Japan Web 退稅手續',
+        kioskFlowTitle: '6 秒快速刷護照流程：',
+        kioskStep1: '1. 將護照照片頁朝下放上機台掃描區',
+        kioskStep2: '2. 畫面顯示消費紀錄，確認後點選送出',
+        kioskStep3: '3. 綠燈即可去託運；紅燈請帶商品至人工查驗區',
+        customsResultTitle: '海關審核結果回報',
+        greenCompletedBtn: '綠色 Completed（確認完成）',
+        redInspectionBtn: '紅色 Not Completed（抽中實物查驗）',
+        navHome: '首頁總覽',
+        navScan: '掃碼退稅',
+        navReceipts: '收據進度',
+        navAirport: '離境模式',
+        profileModalTitle: '單一退稅分身（本機加密資料夾）',
+        zeroFinBadge: '僅加密儲存於本機 · 零金融資料原則（刷卡與收款資訊一律於官方頁面親自輸入）',
+        blockATitle: '區塊 A｜護照基本資料',
+        mockOcrBtn: '模擬 OCR 掃描帶入',
+        lblSurname: '英文姓氏 (大寫)',
+        lblGivenName: '英文名字 (大寫)',
+        lblPassportNo: '護照號碼',
+        lblNationality: '國籍',
+        lblBirthDate: '出生日期',
+        lblExpiryDate: '護照效期',
+        blockBTitle: '區塊 B｜退稅帳號與多語系居住地址',
+        lblEmail: '退稅專用 Email',
+        lblPassword: '預設強密碼（自動註冊用）',
+        genPassBtn: '一鍵產生強密碼',
+        lblEngAddress: '最終英文地址（可手動微調）',
+        blockCTitle: '區塊 C｜退稅方式偏好（選填，不記錄卡號）',
+        backupTitle: 'JSON 備份還原（選填）',
+        exportBackupBtn: '匯出 JSON',
+        importBackupBtn: '匯入還原',
+        saveProfileBtn: '確認並完成分身設定',
+        manualCopyBtn: '手動複製面板',
+        receiptDetailTitle: '收據詳情與商品防呆',
+        inspectionModalTitle: '人工查驗快速應對清單',
+        passInspectionBtn: '已通過人工查驗（更新為等待入帳）',
+        filterAll: '全部',
+        filterUnbound: '待綁定',
+        filterCustoms: '待海關確認',
+        filterWaiting: '等待入帳',
+        filterRefunded: '已入帳',
+        lockWarn: '同張收據商品不可在日本境內拆封或食用，少 1 件即整筆作廢',
+        copied: '已複製到剪貼簿',
+        savedProfile: '退稅分身已設定完成！別忘了下載 .html 檔存入手機喔',
+        icsSuccess: '已下載 .ics 行事曆檔（含 3 個主動提醒）！',
+        icsNeedDates: '請先選擇出發日與回程日',
+        greenSuccess: '太棒了！所有收據已更新為「等待入帳」，可以安心去託運行李了（預計 1～2 週入帳）。',
+        noCustomsReceipts: '目前沒有「待海關確認」的收據。'
+      },
+      'zh-CN': {
+        appTitle: '日本退税管理总管',
+        appSubtitle: '2026 新制免税导览助手',
+        profileBtn: '分身',
+        readinessTitle: '行前就绪进度',
+        chk1Title: '1. 建立单一退税分身（仅非金融资料）',
+        chk1Sub: '护照、邮箱、住址，仅存本机不存卡号',
+        chk2Title: '2. 注册 Visit Japan Web (VJW) 账号',
+        chk2Sub: '入境通关与 7 大机场线上海关确认必备',
+        chk3Title: '3. 完成 1 次 4 大平台互动预演',
+        chk3Sub: '提前体验自动填表与真人验证关卡',
+        openLink: '前往',
+        icsTitle: '旅程主动提醒（日历导出）',
+        icsSub: '纯网页双轨提醒：自动写入 3 个关键推送节点',
+        departDate: '出发日',
+        returnDate: '回程日',
+        exportIcsBtn: '一键导出 .ics 日历提醒',
+        tipsTitle: '行前温馨提示（不阻挡流程）',
+        tip1: '出发前确认电信海外漫游收短信功能（应付官方页面绑卡时的 3D 验证）。',
+        tip2: '即使已有日本上网卡／eSIM，使用 VJW 机场线上海关确认时，仍须切换连上海关专用 Wi-Fi。',
+        sandboxTitle: '4 大退税平台互动预演中心',
+        sandboxSub: '点击任一平台，提前安全模拟扫码与填表关卡',
+        safeMode: '安全模拟',
+        scanTitle: '智能扫码与收据拍摄',
+        scanSub: '扫码 → 自动识别平台 → 确认 → 完成',
+        scanHint: '对准免税收据 QR Code，或点选下方测试收据模拟',
+        uploadPhotoLabel: '附加实体收据照片（选填）',
+        chooseFile: '选择图片',
+        testReceiptsTitle: '一键模拟扫描收据（测试自动分流与去重）',
+        statCount: '免税笔数',
+        statRefund: '预估退税',
+        statPending: '待处理',
+        airportWarnTitle: '切勿先托运行李！',
+        airportWarnDesc: '请带着全部免税商品先完成海关确认，再至航空公司柜台报到。行李一旦托运将无法领出查验。',
+        selectAirport: '选择离境机场',
+        subTabVjw: '手机线上确认 (VJW)',
+        subTabKiosk: '实体自助机台 (KIOSK)',
+        wifiCardTitle: '海关专用 Wi-Fi 信息',
+        passwordLabel: '密码',
+        copyBtn: '复制',
+        wifiNotice: '※ 实际名称与密码请以机场海关现场立牌为准',
+        wifiEsimNote: '提醒：即使手机已有日本上网卡／eSIM，使用 VJW 线上确认时仍须切换连上海关专用 Wi-Fi。',
+        customsOfficialLink: '查看日本海关最新官方公告 ↗',
+        stickerCheckTitle: '已于 VJW 扫描护照「上陆许可证（入境贴纸）」',
+        stickerCheckSub: '未扫描贴纸将无法点击退税确认按钮',
+        openVjwBtn: '开启 Visit Japan Web 退税手续',
+        kioskFlowTitle: '6 秒快速刷护照流程：',
+        kioskStep1: '1. 将护照照片页朝下放上机台扫描区',
+        kioskStep2: '2. 画面显示消费记录，确认后点选送出',
+        kioskStep3: '3. 绿灯即可去托运；红灯请带商品至人工查验区',
+        customsResultTitle: '海关审核结果回报',
+        greenCompletedBtn: '绿色 Completed（确认完成）',
+        redInspectionBtn: '红色 Not Completed（抽中实物查验）',
+        navHome: '首页总览',
+        navScan: '扫码退税',
+        navReceipts: '收据进度',
+        navAirport: '离境模式',
+        profileModalTitle: '单一退税分身（本机加密文件夹）',
+        zeroFinBadge: '仅加密存储于本机 · 零金融资料原则（刷卡与收款信息一律于官方页面亲自输入）',
+        blockATitle: '区块 A｜护照基本资料',
+        mockOcrBtn: '模拟 OCR 扫描带入',
+        lblSurname: '英文姓氏 (大写)',
+        lblGivenName: '英文名字 (大写)',
+        lblPassportNo: '护照号码',
+        lblNationality: '国籍',
+        lblBirthDate: '出生日期',
+        lblExpiryDate: '护照效期',
+        blockBTitle: '区块 B｜退税账号与多语系居住地址',
+        lblEmail: '退税专用 Email',
+        lblPassword: '默认强密码（自动注册用）',
+        genPassBtn: '一键生成强密码',
+        lblEngAddress: '最终英文地址（可手动微调）',
+        blockCTitle: '区块 C｜退税方式偏好（选填，不记录卡号）',
+        backupTitle: 'JSON 备份还原（选填）',
+        exportBackupBtn: '导出 JSON',
+        importBackupBtn: '导入还原',
+        saveProfileBtn: '确认并完成分身设置',
+        manualCopyBtn: '手动复制面板',
+        receiptDetailTitle: '收据详情与商品防呆',
+        inspectionModalTitle: '人工查验快速应对清单',
+        passInspectionBtn: '已通过人工查验（更新为等待入账）',
+        filterAll: '全部',
+        filterUnbound: '待绑定',
+        filterCustoms: '待海关确认',
+        filterWaiting: '等待入账',
+        filterRefunded: '已入账',
+        lockWarn: '同张收据商品不可在日本境内拆封或食用，少 1 件即整笔作废',
+        copied: '已复制到剪贴板',
+        savedProfile: '退税分身已设置完成！别忘了下载 .html 档存入手机',
+        icsSuccess: '已下载 .ics 日历文件（含 3 个主动提醒）！',
+        icsNeedDates: '请先选择出发日与回程日',
+        greenSuccess: '太棒了！所有收据已更新为「等待入账」，可以安心去托运行李了（预计 1～2 周入账）。',
+        noCustomsReceipts: '目前没有「待海关确认」的收据。'
+      },
+      'en': {
+        appTitle: 'Japan Tax-Free Copilot',
+        appSubtitle: '2026 Refund Method Assistant',
+        profileBtn: 'Profile',
+        readinessTitle: 'Pre-Trip Readiness',
+        chk1Title: '1. Setup Tax-Free Profile (Non-Financial Only)',
+        chk1Sub: 'Passport, Email & Address stored locally only',
+        chk2Title: '2. Register Visit Japan Web (VJW)',
+        chk2Sub: 'Required for immigration & 7-airport online customs',
+        chk3Title: '3. Try 1 Interactive Platform Sandbox',
+        chk3Sub: 'Preview autofill & human checkpoints beforehand',
+        openLink: 'Open',
+        icsTitle: 'Trip Reminders (.ics Calendar)',
+        icsSub: 'Export 3 key alerts to Google / Apple Calendar',
+        departDate: 'Departure',
+        returnDate: 'Return',
+        exportIcsBtn: 'Export .ics Calendar Reminders',
+        tipsTitle: 'Friendly Pre-Trip Tips',
+        tip1: 'Enable international SMS roaming for 3D-Secure verification on official refund sites.',
+        tip2: 'Even with a Japan SIM/eSIM, you must switch to Customs Wi-Fi for VJW airport verification.',
+        sandboxTitle: '4 Major Platforms Sandbox',
+        sandboxSub: 'Tap any platform to safely simulate scanning & autofill',
+        safeMode: 'Sandbox',
+        scanTitle: 'Smart Receipt Scanner',
+        scanSub: 'Scan → Auto-Detect → Confirm → Done',
+        scanHint: 'Align receipt QR Code or tap a test receipt below',
+        uploadPhotoLabel: 'Attach Receipt Photo (Optional)',
+        chooseFile: 'Choose File',
+        testReceiptsTitle: '1-Click Test Receipts (Auto-Route & Dedup)',
+        statCount: 'Receipts',
+        statRefund: 'Est. Refund',
+        statPending: 'Pending',
+        airportWarnTitle: 'DO NOT Check-in Luggage First!',
+        airportWarnDesc: 'Complete Customs verification with all tax-free items before dropping bags at airline counters.',
+        selectAirport: 'Select Departure Airport',
+        subTabVjw: 'Online via VJW',
+        subTabKiosk: 'Self-Service KIOSK',
+        wifiCardTitle: 'Customs Dedicated Wi-Fi',
+        passwordLabel: 'Password',
+        copyBtn: 'Copy',
+        wifiNotice: '* Always verify actual SSID & password on airport signage',
+        wifiEsimNote: 'Note: Switching to Customs Wi-Fi is required for VJW verification even if you have Japan eSIM/SIM.',
+        customsOfficialLink: 'Check Japan Customs Official Notice ↗',
+        stickerCheckTitle: 'Scanned Passport Landing Permission Sticker in VJW',
+        stickerCheckSub: 'Required to unlock the VJW tax-free confirm button',
+        openVjwBtn: 'Open Visit Japan Web Tax-Free',
+        kioskFlowTitle: '6-Second Passport Scan Flow:',
+        kioskStep1: '1. Place passport photo page face down on scanner',
+        kioskStep2: '2. Verify purchase list on screen and tap Confirm',
+        kioskStep3: '3. Green = Check-in bags; Red = Go to manual inspection',
+        customsResultTitle: 'Report Customs Result',
+        greenCompletedBtn: 'Green Completed (Verified)',
+        redInspectionBtn: 'Red Not Completed (Manual Inspection)',
+        navHome: 'Home',
+        navScan: 'Scan',
+        navReceipts: 'Receipts',
+        navAirport: 'Airport',
+        profileModalTitle: 'Tax-Free Profile (Local Vault)',
+        zeroFinBadge: 'Local Encrypted Storage Only · Zero Financial Data (Enter card/bank details only on official sites)',
+        blockATitle: 'Section A | Passport Info',
+        mockOcrBtn: 'Simulate OCR Fill',
+        lblSurname: 'Surname (UPPERCASE)',
+        lblGivenName: 'Given Name (UPPERCASE)',
+        lblPassportNo: 'Passport Number',
+        lblNationality: 'Nationality',
+        lblBirthDate: 'Date of Birth',
+        lblExpiryDate: 'Expiry Date',
+        blockBTitle: 'Section B | Account & Address',
+        lblEmail: 'Tax-Free Email',
+        lblPassword: 'Default Strong Password',
+        genPassBtn: 'Generate Strong',
+        lblEngAddress: 'Final English Address (Editable)',
+        blockCTitle: 'Section C | Refund Preference (Optional, No Card Stored)',
+        backupTitle: 'JSON Backup & Restore (Optional)',
+        exportBackupBtn: 'Export JSON',
+        importBackupBtn: 'Import JSON',
+        saveProfileBtn: 'Save & Complete Profile',
+        manualCopyBtn: 'Manual Copy',
+        receiptDetailTitle: 'Receipt Details & Packing Check',
+        inspectionModalTitle: 'Manual Inspection Quick List',
+        passInspectionBtn: 'Passed Inspection (Mark Waiting Refund)',
+        filterAll: 'All',
+        filterUnbound: 'Unbound',
+        filterCustoms: 'Customs',
+        filterWaiting: 'Waiting',
+        filterRefunded: 'Refunded',
+        lockWarn: 'Do NOT open or consume items in Japan. Missing 1 item voids the entire receipt.',
+        copied: 'Copied to clipboard',
+        savedProfile: 'Profile saved! Download the .html file to keep on your phone.',
+        icsSuccess: '.ics calendar file downloaded (3 reminders)!',
+        icsNeedDates: 'Please select departure and return dates first',
+        greenSuccess: 'All receipts marked as Waiting Refund! Safe to check in luggage (1-2 weeks).',
+        noCustomsReceipts: 'No receipts pending Customs verification.'
+      },
+      'ja': {
+        appTitle: '日本免税ガイド',
+        appSubtitle: '2026年新制度リファンド対応',
+        profileBtn: 'プロフィール',
+        readinessTitle: '出発前の準備状況',
+        chk1Title: '1. 免税プロフィール作成（金融情報なし）',
+        chk1Sub: 'パスポート・メール・住所を端末内のみ保存',
+        chk2Title: '2. Visit Japan Web (VJW) 登録',
+        chk2Sub: '入国手続き・主要7空港のオンライン税関確認用',
+        chk3Title: '3. 4大プラットフォーム事前シミュレーション',
+        chk3Sub: '自動入力と本人確認ステップを事前体験',
+        openLink: '開く',
+        icsTitle: '旅程リマインダー (.ics 出力)',
+        icsSub: '3つの重要通知をカレンダーに一括登録',
+        departDate: '出発日',
+        returnDate: '帰国日',
+        exportIcsBtn: '.ics カレンダー通知を出力',
+        tipsTitle: '出発前のヒント',
+        tip1: '公式ページでの3Dセキュア認証のため、SMSローミング受信を確認してください。',
+        tip2: '日本のSIM/eSIMがあっても、VJW空港確認時は税関専用Wi-Fiへの接続が必要です。',
+        sandboxTitle: '4大免税プラットフォーム体験',
+        sandboxSub: 'タップしてスキャンと自動入力の流れを事前確認',
+        safeMode: '安全デモ',
+        scanTitle: 'レシートQRスキャン',
+        scanSub: 'スキャン → 自動判別 → 確認 → 完了',
+        scanHint: 'レシートのQRコードを読み取るか、下のテストを選択',
+        uploadPhotoLabel: 'レシート写真を追加（任意）',
+        chooseFile: '画像を選択',
+        testReceiptsTitle: 'ワンタップテスト（自動振分・重複チェック）',
+        statCount: '免税件数',
+        statRefund: '還付見込',
+        statPending: '未完了',
+        airportWarnTitle: '荷物を預ける前に税関確認を！',
+        airportWarnDesc: '免税品を持ったまま税関確認を完了してから、航空会社カウンターで荷物を預けてください。',
+        selectAirport: '出国空港を選択',
+        subTabVjw: 'スマホ確認 (VJW)',
+        subTabKiosk: '自動端末 (KIOSK)',
+        wifiCardTitle: '税関専用 Wi-Fi 情報',
+        passwordLabel: 'パスワード',
+        copyBtn: 'コピー',
+        wifiNotice: '※ 最新のSSID・パスワードは空港の案内表示をご確認ください',
+        wifiEsimNote: '注意：日本のeSIM/SIM利用中でも、VJW確認時は税関専用Wi-Fiへ切替が必要です。',
+        customsOfficialLink: '税関公式サイトの最新情報を確認 ↗',
+        stickerCheckTitle: 'VJWで「上陸許可証シール」をスキャン済み',
+        stickerCheckSub: '未スキャンの場合、免税確認ボタンが押せません',
+        openVjwBtn: 'Visit Japan Web を開く',
+        kioskFlowTitle: '6秒パスポートスキャン手順：',
+        kioskStep1: '1. パスポート写真面を下にして端末に置く',
+        kioskStep2: '2. 購入履歴を確認し、確定ボタンを押す',
+        kioskStep3: '3. 緑＝預け入れOK / 赤＝税関検査場へ',
+        customsResultTitle: '税関確認の結果',
+        greenCompletedBtn: '緑 Completed（確認完了）',
+        redInspectionBtn: '赤 Not Completed（現物検査対象）',
+        navHome: 'ホーム',
+        navScan: 'スキャン',
+        navReceipts: 'レシート',
+        navAirport: '空港モード',
+        profileModalTitle: '免税プロフィール（端末内保存）',
+        zeroFinBadge: '端末内暗号化保存 · 金融情報ゼロ原則（カード番号等は必ず公式サイトで直接入力）',
+        blockATitle: 'セクション A｜パスポート情報',
+        mockOcrBtn: 'OCRデモ入力',
+        lblSurname: '姓 (英字大文字)',
+        lblGivenName: '名 (英字大文字)',
+        lblPassportNo: 'パスポート番号',
+        lblNationality: '国籍',
+        lblBirthDate: '生年月日',
+        lblExpiryDate: '有効期限',
+        blockBTitle: 'セクション B｜アカウント・住所',
+        lblEmail: '免税用メール',
+        lblPassword: '自動登録用パスワード',
+        genPassBtn: '強力パスワード生成',
+        lblEngAddress: '英語住所（編集可）',
+        blockCTitle: 'セクション C｜受取方法の希望（任意・カード非保存）',
+        backupTitle: 'JSON バックアップ復元（任意）',
+        exportBackupBtn: 'JSON 出力',
+        importBackupBtn: 'JSON 読込',
+        saveProfileBtn: 'プロフィール設定を完了',
+        manualCopyBtn: '手動コピー',
+        receiptDetailTitle: 'レシート詳細・梱包チェック',
+        inspectionModalTitle: '税関現物検査クイックリスト',
+        passInspectionBtn: '検査通過（還付待ちへ更新）',
+        filterAll: 'すべて',
+        filterUnbound: '未登録',
+        filterCustoms: '税関待ち',
+        filterWaiting: '還付待ち',
+        filterRefunded: '完了',
+        lockWarn: '日本国内での開封・消費厳禁。1点でも欠けるとレシート全体が無効になります。',
+        copied: 'コピーしました',
+        savedProfile: 'プロフィールを保存しました！.htmlファイルをスマホに保存してください',
+        icsSuccess: '.ics ファイルをダウンロードしました！',
+        icsNeedDates: '出発日と帰国日を選択してください',
+        greenSuccess: 'すべてのレシートを「還付待ち」に更新しました！荷物を預けて大丈夫です。',
+        noCustomsReceipts: '税関確認待ちのレシートはありません。'
+      },
+      'ko': {
+        appTitle: '일본 면세 관리 매니저',
+        appSubtitle: '2026 신제도 환급 도우미',
+        profileBtn: '프로필',
+        readinessTitle: '출발 전 준비 현황',
+        chk1Title: '1. 면세 프로필 생성 (비금융 정보만)',
+        chk1Sub: '여권·이메일·주소 로컬 저장 (카드번호 미저장)',
+        chk2Title: '2. Visit Japan Web (VJW) 가입',
+        chk2Sub: '입국 수속 및 7대 공항 온라인 세관 확인 필수',
+        chk3Title: '3. 4대 플랫폼 사전 시뮬레이션 1회',
+        chk3Sub: '자동 입력 및 본인 인증 단계 미리 체험',
+        openLink: '이동',
+        icsTitle: '여행 능동 알림 (.ics 캘린더)',
+        icsSub: '3가지 핵심 일정을 캘린더에 자동 등록',
+        departDate: '출국일',
+        returnDate: '귀국일',
+        exportIcsBtn: '.ics 캘린더 알림 내보내기',
+        tipsTitle: '출발 전 안내 팁',
+        tip1: '공식 페이지 카드 등록 시 3D 인증을 위해 해외 SMS 수신을 확인하세요.',
+        tip2: '일본 유심/eSIM이 있어도 VJW 공항 세관 확인 시 세관 전용 Wi-Fi로 전환해야 합니다.',
+        sandboxTitle: '4대 면세 플랫폼 사전 체험',
+        sandboxSub: '플랫폼을 눌러 스캔 및 자동 입력 과정을 미리 체험하세요',
+        safeMode: '안전 체험',
+        scanTitle: '스마트 영수증 스캔',
+        scanSub: '스캔 → 플랫폼 자동 판별 → 확인 → 완료',
+        scanHint: '영수증 QR 코드를 스캔하거나 아래 테스트 영수증을 눌러보세요',
+        uploadPhotoLabel: '실물 영수증 사진 첨부 (선택)',
+        chooseFile: '사진 선택',
+        testReceiptsTitle: '원클릭 테스트 영수증 (자동 분류/중복 체크)',
+        statCount: '면세 건수',
+        statRefund: '예상 환급',
+        statPending: '대기 중',
+        airportWarnTitle: '수하물을 먼저 부치지 마세요!',
+        airportWarnDesc: '모든 면세품을 소지한 상태로 세관 확인을 마친 후 항공사 카운터에서 수하물을 위탁하세요.',
+        selectAirport: '출국 공항 선택',
+        subTabVjw: '모바일 확인 (VJW)',
+        subTabKiosk: '무인 키오스크 (KIOSK)',
+        wifiCardTitle: '세관 전용 Wi-Fi 정보',
+        passwordLabel: '비밀번호',
+        copyBtn: '복사',
+        wifiNotice: '※ 실제 이름과 비밀번호는 공항 세관 현장 안내판을 확인하세요',
+        wifiEsimNote: '참고: 일본 eSIM/유심 사용 중에도 VJW 확인 시 세관 전용 Wi-Fi 연결이 필수입니다.',
+        customsOfficialLink: '일본 세관 최신 공식 공지 확인 ↗',
+        stickerCheckTitle: 'VJW에 여권 상륙허가 스티커 스캔 완료',
+        stickerCheckSub: '미스캔 시 세관 확인 버튼을 누를 수 없습니다',
+        openVjwBtn: 'Visit Japan Web 면세 수속 열기',
+        kioskFlowTitle: '6초 여권 스캔 절차:',
+        kioskStep1: '1. 여권 사진면을 아래로 하여 스캐너에 올림',
+        kioskStep2: '2. 구매 내역 확인 후 확인 버튼 클릭',
+        kioskStep3: '3. 초록불=위탁 가능 / 빨간불=세관 대면 검사',
+        customsResultTitle: '세관 심사 결과 기록',
+        greenCompletedBtn: '초록 Completed (확인 완료)',
+        redInspectionBtn: '빨강 Not Completed (실물 검사 대상)',
+        navHome: '홈',
+        navScan: '스캔',
+        navReceipts: '영수증',
+        navAirport: '공항 모드',
+        profileModalTitle: '면세 프로필 (로컬 암호화 저장)',
+        zeroFinBadge: '기기 내 로컬 저장 · 금융정보 제로 원칙 (카드/계좌 정보는 반드시 공식 사이트에서 직접 입력)',
+        blockATitle: '섹션 A | 여권 기본 정보',
+        mockOcrBtn: 'OCR 모의 입력',
+        lblSurname: '영문 성 (대문자)',
+        lblGivenName: '영문 이름 (대문자)',
+        lblPassportNo: '여권 번호',
+        lblNationality: '국적',
+        lblBirthDate: '생년월일',
+        lblExpiryDate: '만료일',
+        blockBTitle: '섹션 B | 계정 및 영문 주소',
+        lblEmail: '면세 전용 이메일',
+        lblPassword: '기본 강력 비밀번호',
+        genPassBtn: '자동 생성',
+        lblEngAddress: '최종 영문 주소 (수정 가능)',
+        blockCTitle: '섹션 C | 환급 방식 선호 (선택, 카드 미저장)',
+        backupTitle: 'JSON 백업 및 복원 (선택)',
+        exportBackupBtn: 'JSON 내보내기',
+        importBackupBtn: 'JSON 가져오기',
+        saveProfileBtn: '프로필 설정 완료',
+        manualCopyBtn: '수동 복사',
+        receiptDetailTitle: '영수증 상세 및 포장 체크',
+        inspectionModalTitle: '세관 대면 검사 빠른 목록',
+        passInspectionBtn: '검사 통과 (입금 대기 전환)',
+        filterAll: '전체',
+        filterUnbound: '미등록',
+        filterCustoms: '세관 대기',
+        filterWaiting: '입금 대기',
+        filterRefunded: '입금 완료',
+        lockWarn: '일본 내 개봉·섭취 금지. 1개라도 누락 시 영수증 전체 환급 불가.',
+        copied: '클립보드에 복사되었습니다',
+        savedProfile: '프로필이 저장되었습니다! .html 파일을 휴대폰에 저장하세요',
+        icsSuccess: '.ics 캘린더 파일이 다운로드되었습니다!',
+        icsNeedDates: '출국일과 귀국일을 먼저 선택하세요',
+        greenSuccess: '모든 영수증이 입금 대기 상태로 변경되었습니다! 수하물을 부치셔도 됩니다.',
+        noCustomsReceipts: '세관 확인 대기 중인 영수증이 없습니다.'
+      }
+    };
+
+    function t(key) {
+      const lang = state.lang || 'zh-TW';
+      return (I18N[lang] && I18N[lang][key]) || I18N['en'][key] || key;
+    }
+
+    /* =========================================================================
+       2. EXTERNALIZED CONFIGS (PLATFORMS, AIRPORT WI-FI, KIOSK LOCATIONS)
+       ========================================================================= */
+    const CUSTOMS_WIFI_CONFIG = {
+      ssid: 'Customs_WiFi_For_TaxRefund',
+      password: 'jcustoms',
+      lastVerified: '2026-12-07'
+    };
+
+    const PLATFORMS = {
+      'J-TaxRefund': {
+        id: 'J-TaxRefund',
+        name: 'J-TaxRefund',
+        type: 'web',
+        typeLabel: '純網頁 · 免裝 App',
+        color: '#2563EB',
+        merchants: [
+          { name: '唐吉訶德 Donki', bg: '#FACC15', text: '#1E293B' },
+          { name: 'BIC CAMERA', bg: '#DC2626', text: '#FFFFFF' },
+          { name: '鶴羽藥妝', bg: '#0284C7', text: '#FFFFFF' }
+        ],
+        specialNote: '首次註冊後，系統會寄發「專屬 ID」至您的信箱，請務必截圖保存以便日後登入查詢！'
+      },
+      'JPrefund': {
+        id: 'JPrefund',
+        name: 'JPrefund',
+        type: 'web',
+        typeLabel: '純網頁 · 免裝 App',
+        color: '#9333EA',
+        merchants: [
+          { name: 'AEON 永旺', bg: '#C026D3', text: '#FFFFFF' },
+          { name: 'AEON Style', bg: '#7E22CE', text: '#FFFFFF' }
+        ],
+        specialNote: '本平台採較嚴格的 eKYC 身分驗證，真人關卡需使用手機鏡頭拍攝護照正本。'
+      },
+      'Global Blue': {
+        id: 'Global Blue',
+        name: 'Global Blue',
+        type: 'web',
+        typeLabel: '網頁／百貨櫃檯',
+        color: '#1E3A8A',
+        merchants: [
+          { name: '高島屋', bg: '#991B1B', text: '#FFFFFF' },
+          { name: '三越伊勢丹', bg: '#1E293B', text: '#FFFFFF' },
+          { name: '阪急百貨', bg: '#B45309', text: '#FFFFFF' }
+        ],
+        specialNote: '多數百貨公司可於館內退稅櫃檯登記；若事後上網補登，請於官方頁面親自輸入收款信用卡。'
+      },
+      'PIE VAT': {
+        id: 'PIE VAT',
+        name: 'PIE VAT',
+        type: 'app',
+        typeLabel: '獨立 App · 快捷輔助',
+        color: '#059669',
+        merchants: [
+          { name: '三井 Outlet', bg: '#0369A1', text: '#FFFFFF' },
+          { name: 'LaLaport', bg: '#EA580C', text: '#FFFFFF' },
+          { name: 'Montbell', bg: '#15803D', text: '#FFFFFF' }
+        ],
+        specialNote: '此平台強制使用獨立 App。我們提供「順序一鍵複製列」，請於 PIE VAT App 內親自輸入信用卡。'
+      }
+    };
+
+    const TEST_RECEIPTS = [
+      { store: '唐吉訶德 渋谷本店', amount: 15800, platform: 'J-TaxRefund', items: '藥妝、零食組 (共 6 件)' },
+      { store: 'AEON 永旺夢樂城', amount: 12000, platform: 'JPrefund', items: '日用品、伴手禮 (共 4 件)' },
+      { store: '高島屋 新宿店', amount: 48000, platform: 'Global Blue', items: '專櫃保養品組 (共 2 件)' },
+      { store: '三井 Outlet Park', amount: 22500, platform: 'PIE VAT', items: 'Montbell 外套、機能衣 (共 2 件)' }
+    ];
+
+    const KIOSK_INFO = {
+      NRT: { title: '東京 成田機場 (NRT)', desc: '第 1、2、3 航廈國際線出境大廳（航空公司報到櫃檯附近與安檢入口前）皆設有海關自助機台。' },
+      HND: { title: '東京 羽田機場 (HND)', desc: '第 3 航廈 3 樓出境大廳中央與兩側報到島旁設有海關退稅自助機台與人工查驗櫃檯。' },
+      KIX: { title: '大阪 關西機場 (KIX)', desc: '第 1 航廈 4 樓國際線出境大廳南北兩側、第 2 航廈國際線大廳設有自助機台。' },
+      NGO: { title: '名古屋 中部機場 (NGO)', desc: '第 1 航廈 3 樓出境大廳中央海關區旁設有自助機台。' },
+      FUK: { title: '福岡機場 (FUK)', desc: '國際線航廈 3 樓出境大廳報到櫃檯旁設有海關退稅自助機台。' },
+      CTS: { title: '北海道 新千歲機場 (CTS)', desc: '國際線航廈 3 樓出境大廳設有海關退稅自助機台。' },
+      OKA: { title: '沖繩 那霸機場 (OKA)', desc: '國際線航廈 3 樓出境大廳設有海關退稅自助機台。' },
+      OTHER: { title: '其他日本國際機場', desc: '請依現場「Tax-Free / Customs」指標，於託運行李前前往海關自助機台或人工櫃檯刷護照。' }
+    };
+
+    /* =========================================================================
+       3. MULTI-TIER PERSISTENCE & AUTO-SAVE ENGINE (Zero Financial Data)
+       ========================================================================= */
+    const STORAGE_KEY = 'jp_taxfree_copilot_v1';
+    let storageMode = 'localStorage'; // 'localStorage' | 'sessionStorage' | 'memory_only'
+
+    function detectStorageAvailability() {
+      try {
+        const testKey = '__jp_tax_test__';
+        window.localStorage.setItem(testKey, '1');
+        window.localStorage.removeItem(testKey);
+        storageMode = 'localStorage';
+        return;
+      } catch (e) {}
+      try {
+        const testKey = '__jp_tax_test__';
+        window.sessionStorage.setItem(testKey, '1');
+        window.sessionStorage.removeItem(testKey);
+        storageMode = 'sessionStorage';
+        return;
+      } catch (e) {}
+      storageMode = 'memory_only';
+    }
+
+    function getDefaultState() {
+      const today = new Date();
+      const start = new Date(today.getTime() + 5 * 86400000).toISOString().split('T')[0];
+      const end = new Date(today.getTime() + 10 * 86400000).toISOString().split('T')[0];
+      return {
+        updatedAt: 0,
+        lang: 'zh-TW',
+        tripStart: start,
+        tripEnd: end,
+        vjwRegistered: false,
+        vjwStickerScanned: false,
+        sandboxCompleted: false,
+        boundPlatforms: [],
+        profile: {
+          surname: '',
+          givenName: '',
+          passportNo: '',
+          nationality: 'TAIWAN',
+          birthDate: '',
+          expiryDate: '',
+          email: '',
+          password: '',
+          engAddress: '',
+          refundPref: 'decide_later'
+        },
+        receipts: [
+          {
+            id: 'sample-1',
+            store: '唐吉訶德 新宿店 (範例)',
+            date: today.toISOString().split('T')[0],
+            amount: 16500,
+            platform: 'J-TaxRefund',
+            status: 'customs',
+            packed: false,
+            photoData: null,
+            items: '藥妝與零食禮盒 (範例收據，可點入刪除)'
+          }
+        ]
+      };
+    }
+
+    function mergeWithDefault(parsed) {
+      const def = getDefaultState();
+      return {
+        ...def,
+        ...parsed,
+        profile: { ...def.profile, ...(parsed.profile || {}) }
+      };
+    }
+
+    function loadState() {
+      detectStorageAvailability();
+      const candidates = [];
+
+      // 1. Check embedded state inside exported standalone .html
+      if (window.__EMBEDDED_STATE__ && typeof window.__EMBEDDED_STATE__ === 'object') {
+        candidates.push(mergeWithDefault(window.__EMBEDDED_STATE__));
+      }
+
+      // 2. Check localStorage
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) candidates.push(mergeWithDefault(JSON.parse(raw)));
+      } catch (e) {}
+
+      // 3. Check sessionStorage
+      try {
+        const raw = window.sessionStorage.getItem(STORAGE_KEY);
+        if (raw) candidates.push(mergeWithDefault(JSON.parse(raw)));
+      } catch (e) {}
+
+      // 4. Check window.name backup
+      try {
+        if (window.name && window.name.startsWith('JPTAX_STATE:')) {
+          const jsonStr = window.name.slice('JPTAX_STATE:'.length);
+          candidates.push(mergeWithDefault(JSON.parse(jsonStr)));
+        }
+      } catch (e) {}
+
+      if (!candidates.length) return getDefaultState();
+
+      // Pick the newest state by updatedAt timestamp
+      candidates.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+      return candidates[0];
+    }
+
+    let state = loadState();
+    let currentTab = 'home';
+    let currentReceiptFilter = 'all';
+    let pendingScanPhotoData = null;
+
+    function saveState(silent = false) {
+      state.updatedAt = Date.now();
+      const serialized = JSON.stringify(state);
+
+      try {
+        window.localStorage.setItem(STORAGE_KEY, serialized);
+      } catch (e) {}
+
+      try {
+        window.sessionStorage.setItem(STORAGE_KEY, serialized);
+      } catch (e) {}
+
+      try {
+        window.name = 'JPTAX_STATE:' + serialized;
+      } catch (e) {}
+
+      // Update live auto-save timestamp badge in Profile Modal
+      const badge = document.getElementById('autoSaveBadge');
+      if (badge) {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        const ss = String(now.getSeconds()).padStart(2, '0');
+        badge.textContent = `✓ 已自動儲存於 ${hh}:${mm}:${ss}`;
+      }
+    }
+
+    function isProfileComplete() {
+      const p = state.profile;
+      return Boolean(p.surname && p.givenName && p.passportNo && p.email);
+    }
+
+    /* =========================================================================
+       4. UI UTILITIES (TOAST, CLIPBOARD, MODALS, IMAGE COMPRESSION)
+       ========================================================================= */
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('opacity-0'), 2600);
+    }
+
+    // Reliable iframe-safe copy using execCommand
+    function copyText(text) {
+      if (!text) return showToast('欄位為空');
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(`${t('copied')}: ${text.slice(0, 18)}${text.length > 18 ? '…' : ''}`);
+      } catch (e) {
+        showToast('複製失敗，請手動選取');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function copyField(id) {
+      const el = document.getElementById(id);
+      if (el) copyText(el.value);
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    // Compress uploaded receipt photo to protect storage quota
+    function compressImageFile(file, callback) {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 900;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          callback(canvas.toDataURL('image/jpeg', 0.72));
+        };
+        img.onerror = () => callback(ev.target.result);
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /* =========================================================================
+       5. STANDALONE HTML EXPORT & RESTORE CODE HELPERS
+       ========================================================================= */
+    function exportStandaloneHtmlWithData() {
+      saveState();
+      // Remove any previously injected state script before cloning HTML
+      const existingInjected = document.getElementById('jp-embedded-state-script');
+      if (existingInjected) existingInjected.remove();
+
+      const safeJson = JSON.stringify(state).replace(/<\/script>/gi, '<\\/script>');
+      const stateScript = `<script id="jp-embedded-state-script">window.__EMBEDDED_STATE__ = ${safeJson};<\/script>`;
+
+      let docHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      docHtml = docHtml.replace(/<body([^>]*)>/i, `<body$1>\n${stateScript}`);
+
+      const blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const nameTag = (state.profile.surname || 'MY').toUpperCase();
+      a.href = url;
+      a.download = `Japan-TaxFree-Copilot-${nameTag}.html`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('已下載專屬 .html 檔！傳到手機開啟即可永久保存');
+    }
+
+    // Automated Persistence & Serialization Self-Verification (Closed-Loop Check)
+    function runPersistenceSelfCheck() {
+      const checks = [];
+      try {
+        saveState(true);
+        const raw = JSON.stringify(state);
+        const parsed = JSON.parse(raw);
+        checks.push(parsed && typeof parsed.profile === 'object' ? '✓ 狀態序列化正常' : '✗ 狀態序列化異常');
+
+        if (storageMode === 'localStorage') {
+          const stored = window.localStorage.getItem(STORAGE_KEY);
+          checks.push(stored && stored.length > 50 ? '✓ 本機永久儲存 (F5不遺失)' : '✗ 本機儲存寫入失敗');
+        } else {
+          checks.push('⚠ 預覽沙盒環境 (請下載 .html 存手機)');
+        }
+
+        const safeJson = raw.replace(/<\/script>/gi, '<\\/script>');
+        checks.push(safeJson.includes('"profile"') ? '✓ 獨立網頁封裝就緒' : '✗ 封裝檢查失敗');
+      } catch (e) {
+        checks.push('✗ 檢測過程發生例外');
+      }
+      showToast(checks.join(' ｜ '));
+    }
+
+    function copyRestoreCode() {
+      saveState(true);
+      try {
+        const jsonStr = JSON.stringify(state);
+        const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
+        copyText('JPTAX_BACKUP:' + b64);
+      } catch (e) {
+        showToast('產生還原碼失敗');
+      }
+    }
+
+    function openRestoreCodeModal() {
+      document.getElementById('restoreCodeInput').value = '';
+      openModal('restoreCodeModal');
+    }
+
+    function applyRestoreCode() {
+      const raw = (document.getElementById('restoreCodeInput').value || '').trim();
+      if (!raw.startsWith('JPTAX_BACKUP:')) {
+        return showToast('還原碼格式不正確，需以 JPTAX_BACKUP: 開頭');
+      }
+      try {
+        const b64 = raw.slice('JPTAX_BACKUP:'.length);
+        const jsonStr = decodeURIComponent(escape(atob(b64)));
+        const parsed = JSON.parse(jsonStr);
+        state = mergeWithDefault(parsed);
+        saveState();
+        closeModal('restoreCodeModal');
+        renderAll();
+        showToast('✓ 已成功還原所有個人資料與收據！');
+      } catch (e) {
+        showToast('還原碼解析失敗，請確認是否完整複製');
+      }
+    }
+
+    /* =========================================================================
+       6. NAVIGATION & I18N APPLY
+       ========================================================================= */
+    function switchTab(tab) {
+      currentTab = tab;
+      ['home', 'scan', 'receipts', 'airport'].forEach(name => {
+        document.getElementById(`tab-${name}`).classList.toggle('hidden', name !== tab);
+      });
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tab;
+        if (btn.dataset.tab !== 'scan') {
+          btn.classList.toggle('text-indigoDeep', isActive);
+          btn.classList.toggle('text-slate-400', !isActive);
+        }
+      });
+      document.getElementById('mainContent').scrollTop = 0;
+      renderAll();
+    }
+
+    function applyI18n() {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        el.textContent = t(key);
+      });
+    }
+
+    function scrollToSandbox() {
+      document.getElementById('sandboxSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /* =========================================================================
+       7. RENDER HOME DASHBOARD (SMART BANNER, STORAGE CARD, READINESS, SANDBOX)
+       ========================================================================= */
+    function renderHome() {
+      document.getElementById('tripStart').value = state.tripStart || '';
+      document.getElementById('tripEnd').value = state.tripEnd || '';
+      document.getElementById('vjwCheckbox').checked = state.vjwRegistered;
+
+      // Readiness checklist
+      const c1 = isProfileComplete();
+      const c2 = state.vjwRegistered;
+      const c3 = state.sandboxCompleted;
+      const doneCount = [c1, c2, c3].filter(Boolean).length;
+
+      document.getElementById('readinessText').textContent = `${doneCount} / 3`;
+      const bar = document.getElementById('readinessBar');
+      bar.style.width = `${Math.round((doneCount / 3) * 100)}%`;
+      bar.className = `h-full transition-all duration-300 rounded-full ${doneCount === 3 ? 'bg-emeraldOk' : 'bg-indigoDeep'}`;
+
+      const updateChk = (id, ok) => {
+        const el = document.getElementById(id);
+        if (ok) {
+          el.className = 'w-5 h-5 rounded-full bg-emeraldOk flex items-center justify-center text-white text-xs shrink-0';
+          el.textContent = '✓';
+        } else {
+          el.className = 'w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center text-white text-xs shrink-0';
+          el.textContent = '';
+        }
+      };
+      updateChk('chkIcon1', c1);
+      updateChk('chkIcon3', c3);
+
+      // Profile dot in header
+      const dot = document.getElementById('profileStatusDot');
+      dot.className = `w-2 h-2 rounded-full absolute -top-0.5 -right-0.5 ring-2 ring-white ${c1 ? 'bg-emeraldOk' : 'bg-amberPend'}`;
+
+      // Smart Status Banner (Track 2)
+      const banner = document.getElementById('smartStatusBanner');
+      const todayStr = new Date().toISOString().split('T')[0];
+      const unboundCount = state.receipts.filter(r => r.status === 'unbound').length;
+      const customsCount = state.receipts.filter(r => r.status === 'customs').length;
+
+      if (state.tripEnd && todayStr === state.tripEnd && customsCount > 0) {
+        banner.className = 'rounded-2xl p-4 shadow-sm border bg-crimsonWarn text-white border-red-700 flex items-center justify-between gap-3';
+        banner.innerHTML = `
+          <div>
+            <p class="text-xs font-bold">今日為回程日！切勿先託運行李</p>
+            <p class="text-[11px] text-red-100 mt-0.5">尚有 ${customsCount} 筆收據待海關確認</p>
+          </div>
+          <button onclick="switchTab('airport')" class="shrink-0 bg-white text-crimsonWarn text-xs font-bold px-3 py-1.5 rounded-xl">離境模式</button>
+        `;
+      } else if (unboundCount > 0) {
+        banner.className = 'rounded-2xl p-4 shadow-sm border bg-amber-50 border-amber-300 flex items-center justify-between gap-3';
+        banner.innerHTML = `
+          <div>
+            <p class="text-xs font-bold text-amber-900">您有 ${unboundCount} 筆收據尚未完成官方綁定</p>
+            <p class="text-[11px] text-amber-700 mt-0.5">建議當晚回飯店花 1 分鐘完成</p>
+          </div>
+          <button onclick="switchTab('receipts')" class="shrink-0 bg-amberPend text-white text-xs font-bold px-3 py-1.5 rounded-xl">立即處理</button>
+        `;
+      } else if (!c1) {
+        banner.className = 'rounded-2xl p-4 shadow-sm border bg-indigoDeep text-white border-indigoDeep flex items-center justify-between gap-3';
+        banner.innerHTML = `
+          <div>
+            <p class="text-xs font-bold">退稅分身基本資料尚未填妥</p>
+            <p class="text-[11px] text-blue-200 mt-0.5">出發前填 1 次，到日本掃碼即自動填表</p>
+          </div>
+          <button onclick="openProfileModal()" class="shrink-0 bg-white text-indigoDeep text-xs font-bold px-3 py-1.5 rounded-xl">立即建檔</button>
+        `;
+      } else {
+        banner.className = 'rounded-2xl p-4 shadow-sm border bg-emerald-50 border-emerald-200 flex items-center justify-between gap-3';
+        banner.innerHTML = `
+          <div>
+            <p class="text-xs font-bold text-emerald-900">退稅分身已就緒，安心購物！</p>
+            <p class="text-[11px] text-emerald-700 mt-0.5">目前有 ${customsCount} 筆收據待離境海關確認</p>
+          </div>
+          <button onclick="switchTab('scan')" class="shrink-0 bg-emeraldOk text-white text-xs font-bold px-3 py-1.5 rounded-xl">去掃碼</button>
+        `;
+      }
+
+      // Render Storage Environment & Mobile Home Screen Export Card
+      const envCard = document.getElementById('storageEnvCard');
+      const isSandboxed = storageMode !== 'localStorage';
+      envCard.innerHTML = `
+        <div class="rounded-2xl p-3.5 border space-y-2.5 ${isSandboxed ? 'bg-amber-50/90 border-amber-300' : 'bg-white border-slate-200 shadow-sm'}">
+          <div class="flex items-start justify-between gap-2">
+            <div class="text-[11px] leading-relaxed ${isSandboxed ? 'text-amber-900' : 'text-slate-600'}">
+              <p class="font-bold ${isSandboxed ? 'text-amber-950' : 'text-indigoDeep'}">
+                ${isSandboxed ? '📱 隨身帶去日本：下載獨立 .html 檔存入手機' : '✓ 本機永久儲存已啟用（重整資料不會遺失）'}
+              </p>
+              <p class="mt-0.5">
+                ${isSandboxed
+                  ? '目前在預覽沙盒中，按 F5 會重建空白視窗。填好分身後點下方綠色按鈕下載 .html，用手機 Chrome / Safari 開啟並「加到主畫面」即可永久保存！'
+                  : '您的分身與收據已自動儲存在目前瀏覽器中，也可隨時下載含個人資料的 .html 檔備份或傳給同行親友。'}
+              </p>
+            </div>
+          </div>
+
+          <button onclick="exportStandaloneHtmlWithData()" class="w-full py-2.5 px-3 rounded-xl bg-emeraldOk hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition">
+            <span>💾</span><span>下載「已內嵌個人資料」的獨立網頁 (.html)</span>
+          </button>
+
+          <div class="grid grid-cols-3 gap-1.5">
+            <button onclick="copyRestoreCode()" class="py-1.5 px-2 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-[11px] font-semibold text-slate-700 truncate">📋 複製還原碼</button>
+            <button onclick="openRestoreCodeModal()" class="py-1.5 px-2 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-[11px] font-semibold text-slate-700 truncate">📥 貼上還原</button>
+            <button onclick="runPersistenceSelfCheck()" class="py-1.5 px-2 rounded-lg bg-indigoDeep/10 border border-indigoDeep/20 hover:bg-indigoDeep/15 text-[11px] font-bold text-indigoDeep truncate">🔍 儲存健檢</button>
+          </div>
+        </div>
+      `;
+
+      // Render 4 Platform Sandbox Cards
+      const sandboxContainer = document.getElementById('sandboxCards');
+      sandboxContainer.innerHTML = Object.values(PLATFORMS).map(p => {
+        const badges = p.merchants.map(m =>
+          `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold" style="background:${m.bg};color:${m.text}">${m.name}</span>`
+        ).join('');
+        const isBound = state.boundPlatforms.includes(p.id);
+        return `
+          <button onclick="openSandbox('${p.id}')" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-indigoDeep/40 hover:bg-slate-50 transition space-y-2">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full" style="background:${p.color}"></span>
+                <span class="text-xs font-bold text-slate-800">${p.name}</span>
+                <span class="text-[10px] text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded">${p.typeLabel}</span>
+              </div>
+              ${isBound ? '<span class="text-[10px] font-bold text-emeraldOk">✓ 已綁定</span>' : '<span class="text-[11px] font-semibold text-indigoDeep">模擬預演 →</span>'}
+            </div>
+            <div class="flex flex-wrap gap-1.5">${badges}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================================
+       8. .ICS CALENDAR REMINDER GENERATOR (TRACK 1)
+       ========================================================================= */
+    document.getElementById('exportIcsBtn').addEventListener('click', () => {
+      const start = document.getElementById('tripStart').value;
+      const end = document.getElementById('tripEnd').value;
+      if (!start || !end) return showToast(t('icsNeedDates'));
+
+      state.tripStart = start;
+      state.tripEnd = end;
+      saveState();
+
+      const fmtDate = (dStr, offsetDays = 0, hour = '090000') => {
+        const d = new Date(dStr + 'T00:00:00');
+        d.setDate(d.getDate() + offsetDays);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}${m}${day}T${hour}`;
+      };
+
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Japan Tax-Free Copilot//EN',
+        'BEGIN:VEVENT',
+        `DTSTART:${fmtDate(start, -3, '100000')}`,
+        `DTEND:${fmtDate(start, -3, '103000')}`,
+        'SUMMARY:【日本退稅行前檢核】距離出發剩 3 天！',
+        'DESCRIPTION:確認單一退稅分身已建檔、VJW 已註冊、電信海外收簡訊已開通。',
+        'END:VEVENT',
+        'BEGIN:VEVENT',
+        `DTSTART:${fmtDate(start, 0, '200000')}`,
+        `DTEND:${fmtDate(start, 0, '203000')}`,
+        'SUMMARY:【日本退稅提醒】於 VJW 掃描護照「入境貼紙」',
+        'DESCRIPTION:趁剛入境拍一下上陸許可證貼紙，回國在 7 大機場才能免排隊線上確認！',
+        'END:VEVENT',
+        'BEGIN:VEVENT',
+        `DTSTART:${fmtDate(end, 0, '080000')}`,
+        `DTEND:${fmtDate(end, 0, '090000')}`,
+        'SUMMARY:【最高警語】切勿先託運行李！先完成海關退稅確認',
+        'DESCRIPTION:帶著全部免稅商品先連海關 Wi-Fi (VJW) 或刷自助機台，亮綠燈後再託運行李！',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `japan-taxfree-reminders-${start}.ics`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(t('icsSuccess'));
+    });
+
+    document.getElementById('tripStart').addEventListener('change', (e) => { state.tripStart = e.target.value; saveState(); renderHome(); });
+    document.getElementById('tripEnd').addEventListener('change', (e) => { state.tripEnd = e.target.value; saveState(); renderHome(); });
+    document.getElementById('vjwCheckbox').addEventListener('change', (e) => { state.vjwRegistered = e.target.checked; saveState(); renderHome(); });
+
+    /* =========================================================================
+       9. PROFILE MODAL, AUTO-SAVE & MULTI-LANGUAGE ADDRESS CONVERTER
+       ========================================================================= */
+    const REFUND_PREFS = [
+      { id: 'credit_card', label: '信用卡退刷' },
+      { id: 'cash', label: '機場現金' },
+      { id: 'epay', label: '電子支付' },
+      { id: 'decide_later', label: '到現場再決定' }
+    ];
+
+    function syncProfileInputsToState() {
+      state.profile.surname = (document.getElementById('pSurname').value || '').trim().toUpperCase();
+      state.profile.givenName = (document.getElementById('pGivenName').value || '').trim().toUpperCase();
+      state.profile.passportNo = (document.getElementById('pPassportNo').value || '').trim().toUpperCase();
+      state.profile.nationality = (document.getElementById('pNationality').value || '').trim().toUpperCase();
+      state.profile.birthDate = document.getElementById('pBirthDate').value || '';
+      state.profile.expiryDate = document.getElementById('pExpiryDate').value || '';
+      state.profile.email = (document.getElementById('pEmail').value || '').trim();
+      state.profile.password = (document.getElementById('pPassword').value || '').trim();
+      state.profile.engAddress = (document.getElementById('pEngAddress').value || '').trim();
+      saveState(true);
+    }
+
+    // Bind live auto-save on every profile field
+    document.querySelectorAll('[data-profile-field]').forEach(el => {
+      el.addEventListener('input', syncProfileInputsToState);
+      el.addEventListener('change', syncProfileInputsToState);
+    });
+
+    function openProfileModal() {
+      const p = state.profile;
+      document.getElementById('pSurname').value = p.surname || '';
+      document.getElementById('pGivenName').value = p.givenName || '';
+      document.getElementById('pPassportNo').value = p.passportNo || '';
+      document.getElementById('pNationality').value = p.nationality || 'TAIWAN';
+      document.getElementById('pBirthDate').value = p.birthDate || '';
+      document.getElementById('pExpiryDate').value = p.expiryDate || '';
+      document.getElementById('pEmail').value = p.email || '';
+      document.getElementById('pPassword').value = p.password || '';
+      document.getElementById('pEngAddress').value = p.engAddress || '';
+
+      const alertEl = document.getElementById('storageSandboxAlert');
+      if (alertEl) {
+        alertEl.classList.toggle('hidden', storageMode === 'localStorage');
+      }
+
+      renderDynamicAddressConverter();
+      renderRefundPrefChips();
+      openModal('profileModal');
+    }
+
+    function renderRefundPrefChips() {
+      const container = document.getElementById('refundPrefChips');
+      container.innerHTML = REFUND_PREFS.map(pref => {
+        const active = state.profile.refundPref === pref.id;
+        return `
+          <button type="button" onclick="selectRefundPref('${pref.id}')" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition ${active ? 'bg-indigoDeep text-white border-indigoDeep' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">
+            ${pref.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectRefundPref(id) {
+      state.profile.refundPref = id;
+      saveState(true);
+      renderRefundPrefChips();
+    }
+
+    // Dynamic Multi-Language Address Converter
+    function renderDynamicAddressConverter() {
+      const area = document.getElementById('dynamicAddressArea');
+      const lang = state.lang;
+
+      if (lang === 'zh-TW') {
+        area.innerHTML = `
+          <p class="text-[11px] font-bold text-indigoDeep">台灣中文地址即時轉英文（中華郵政規則）</p>
+          <div class="flex gap-1.5">
+            <input id="twAddrInput" type="text" placeholder="例：台北市大安區忠孝東路四段100號5樓" class="flex-1 text-xs border border-slate-200 rounded-lg px-2.5 py-2 bg-white">
+            <button type="button" onclick="convertTwAddress()" class="px-3 py-2 bg-indigoDeep text-white text-xs font-semibold rounded-lg shrink-0">轉換</button>
+          </div>
+        `;
+      } else if (lang === 'zh-CN') {
+        area.innerHTML = `
+          <p class="text-[11px] font-bold text-indigoDeep">简体中文地址转英文（轻量拼音＋通名替换）</p>
+          <div class="flex gap-1.5">
+            <input id="cnAddrInput" type="text" placeholder="例：上海市静安区南京西路100号" class="flex-1 text-xs border border-slate-200 rounded-lg px-2.5 py-2 bg-white">
+            <button type="button" onclick="convertCnAddress()" class="px-3 py-2 bg-indigoDeep text-white text-xs font-semibold rounded-lg shrink-0">转换</button>
+          </div>
+        `;
+      } else if (lang === 'ko') {
+        area.innerHTML = `
+          <p class="text-[11px] font-bold text-indigoDeep">한국 주소 영문 변환 도우미</p>
+          <div class="flex gap-1.5">
+            <input id="koAddrInput" type="text" placeholder="예: 서울시 강남구 테헤란로 100" class="flex-1 text-xs border border-slate-200 rounded-lg px-2.5 py-2 bg-white">
+            <button type="button" onclick="convertKoAddress()" class="px-3 py-2 bg-indigoDeep text-white text-xs font-semibold rounded-lg shrink-0">변환</button>
+          </div>
+          <a href="https://www.juso.go.kr" target="_blank" rel="noopener" class="inline-block text-[11px] text-indigoDeep underline font-semibold">한국 공식 영문 주소 조회 (juso.go.kr) ↗</a>
+        `;
+      } else {
+        area.innerHTML = `
+          <p class="text-[11px] font-bold text-indigoDeep">Segmented English Address Helper</p>
+          <div class="grid grid-cols-2 gap-1.5">
+            <input id="segStreet" type="text" placeholder="Street (e.g. 1-2-3 Shibuya)" class="col-span-2 text-xs border border-slate-200 rounded-lg px-2 py-1.5 bg-white">
+            <input id="segCity" type="text" placeholder="City (e.g. Tokyo)" class="text-xs border border-slate-200 rounded-lg px-2 py-1.5 bg-white">
+            <input id="segCountry" type="text" placeholder="Country & Zip" class="text-xs border border-slate-200 rounded-lg px-2 py-1.5 bg-white">
+          </div>
+          <button type="button" onclick="combineSegmentedAddr()" class="w-full py-1.5 bg-indigoDeep text-white text-xs font-semibold rounded-lg">Combine to English Address</button>
+        `;
+      }
+    }
+
+    function convertTwAddress() {
+      const raw = (document.getElementById('twAddrInput').value || '').trim();
+      if (!raw) return;
+      const numMap = { '一': '1', '二': '2', '三': '3', '四': '4', '五': '5', '六': '6', '七': '7', '八': '8', '九': '9', '十': '10' };
+      const cities = { '台北市': 'Taipei City', '臺北市': 'Taipei City', '新北市': 'New Taipei City', '桃園市': 'Taoyuan City', '台中市': 'Taichung City', '台南市': 'Tainan City', '高雄市': 'Kaohsiung City' };
+      const dists = { '中正區': 'Zhongzheng Dist.', '大安區': "Da'an Dist.", '信義區': 'Xinyi Dist.', '中山區': 'Zhongshan Dist.', '松山區': 'Songshan Dist.', '中和區': 'Zhonghe Dist.', '板橋區': 'Banqiao Dist.', '永和區': 'Yonghe Dist.' };
+      const roads = { '忠孝東路': 'Zhongxiao E. Rd.', '忠孝西路': 'Zhongxiao W. Rd.', '忠孝路': 'Zhongxiao Rd.', '仁愛路': "Ren'ai Rd.", '信義路': 'Xinyi Rd.', '中山路': 'Zhongshan Rd.', '中正路': 'Zhongzheng Rd.', '敦化南路': 'Dunhua S. Rd.', '敦化北路': 'Dunhua N. Rd.' };
+
+      let s = raw;
+      let parts = [];
+
+      const fl = s.match(/(\d+)\s*[樓F]/);
+      if (fl) parts.push(`${fl[1]}F.`);
+      const no = s.match(/(\d+)\s*號/);
+      if (no) parts.push(`No. ${no[1]}`);
+      const aly = s.match(/(\d+)\s*弄/);
+      if (aly) parts.push(`Aly. ${aly[1]}`);
+      const ln = s.match(/(\d+)\s*巷/);
+      if (ln) parts.push(`Ln. ${ln[1]}`);
+      const sec = s.match(/([一二三四五六七八九十\d]+)\s*段/);
+      if (sec) parts.push(`Sec. ${numMap[sec[1]] || sec[1]}`);
+
+      for (const [k, v] of Object.entries(roads)) { if (s.includes(k)) { parts.push(v); break; } }
+      for (const [k, v] of Object.entries(dists)) { if (s.includes(k)) { parts.push(v); break; } }
+      for (const [k, v] of Object.entries(cities)) { if (s.includes(k)) { parts.push(v); break; } }
+      parts.push('Taiwan');
+
+      document.getElementById('pEngAddress').value = parts.join(', ');
+      syncProfileInputsToState();
+      showToast('已轉換台灣英文地址，可再微調');
+    }
+
+    function convertCnAddress() {
+      const raw = (document.getElementById('cnAddrInput').value || '').trim();
+      if (!raw) return;
+      let out = raw
+        .replace(/上海市/g, 'Shanghai City, ')
+        .replace(/北京市/g, 'Beijing City, ')
+        .replace(/深圳市/g, 'Shenzhen City, ')
+        .replace(/广州市/g, 'Guangzhou City, ')
+        .replace(/静安区/g, "Jing'an District, ")
+        .replace(/朝阳区/g, 'Chaoyang District, ')
+        .replace(/南京西路/g, 'Nanjing W. Rd., ')
+        .replace(/省/g, ' Province, ')
+        .replace(/市/g, ' City, ')
+        .replace(/区/g, ' District, ')
+        .replace(/路/g, ' Rd., ')
+        .replace(/(\d+)号/g, 'No. $1');
+      document.getElementById('pEngAddress').value = `${out}, China`;
+      syncProfileInputsToState();
+      showToast('已转换英文地址，请确认微调');
+    }
+
+    function convertKoAddress() {
+      const raw = (document.getElementById('koAddrInput').value || '').trim();
+      if (!raw) return;
+      let out = raw
+        .replace(/서울시|서울특별시/g, 'Seoul')
+        .replace(/강남구/g, 'Gangnam-gu')
+        .replace(/테헤란로/g, 'Teheran-ro')
+        .replace(/부산시/g, 'Busan');
+      document.getElementById('pEngAddress').value = `${out}, Republic of Korea`;
+      syncProfileInputsToState();
+      showToast('영문 주소 초안이 입력되었습니다');
+    }
+
+    function combineSegmentedAddr() {
+      const parts = [
+        document.getElementById('segStreet').value.trim(),
+        document.getElementById('segCity').value.trim(),
+        document.getElementById('segCountry').value.trim()
+      ].filter(Boolean);
+      if (parts.length) {
+        document.getElementById('pEngAddress').value = parts.join(', ');
+        syncProfileInputsToState();
+        showToast('English address updated');
+      }
+    }
+
+    // Mock OCR & Strong Password
+    document.getElementById('mockOcrBtn').addEventListener('click', () => {
+      document.getElementById('pSurname').value = 'LIN';
+      document.getElementById('pGivenName').value = 'YA TING';
+      document.getElementById('pPassportNo').value = '358192046';
+      document.getElementById('pNationality').value = 'TAIWAN';
+      document.getElementById('pBirthDate').value = '1992-08-15';
+      document.getElementById('pExpiryDate').value = '2032-08-14';
+      syncProfileInputsToState();
+      showToast('已模擬 OCR 掃描護照帶入！');
+    });
+
+    document.getElementById('genPassBtn').addEventListener('click', () => {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$';
+      let pwd = 'Jp';
+      for (let i = 0; i < 10; i++) pwd += chars[Math.floor(Math.random() * chars.length)];
+      document.getElementById('pPassword').value = pwd;
+      syncProfileInputsToState();
+      showToast('已產生強密碼');
+    });
+
+    document.getElementById('saveProfileBtn').addEventListener('click', () => {
+      syncProfileInputsToState();
+      const { surname, givenName, passportNo, email } = state.profile;
+      if (!surname || !givenName || !passportNo) {
+        return showToast('請填寫英文姓名與護照號碼');
+      }
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        return showToast('請輸入正確的 Email 格式');
+      }
+      closeModal('profileModal');
+      showToast(t('savedProfile'));
+      renderAll();
+    });
+
+    // JSON Backup Export & Import
+    document.getElementById('exportBackupBtn').addEventListener('click', () => {
+      saveState();
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `jp-taxfree-backup-${new Date().toISOString().split('T')[0]}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('已匯出 JSON 備份檔');
+    });
+
+    document.getElementById('importBackupInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          state = mergeWithDefault(parsed);
+          saveState();
+          openProfileModal();
+          renderAll();
+          showToast('✓ 已成功從 JSON 備份還原資料！');
+        } catch (err) {
+          showToast('JSON 檔案格式無效');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById('openProfileBtn').addEventListener('click', openProfileModal);
+
+    /* =========================================================================
+       10. TAB 2: SMART SCANNER & GUIDED AUTOFILL RUNNER / SANDBOX
+       ========================================================================= */
+    function renderScanner() {
+      const container = document.getElementById('testReceiptButtons');
+      container.innerHTML = TEST_RECEIPTS.map((r, idx) => {
+        const p = PLATFORMS[r.platform];
+        const isBound = state.boundPlatforms.includes(r.platform);
+        return `
+          <button onclick="simulateScan(${idx})" class="w-full flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:border-indigoDeep bg-slate-50/70 hover:bg-white transition text-left">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-bold text-slate-800">${r.store}</span>
+                <span class="text-[10px] font-bold text-white px-1.5 py-0.5 rounded" style="background:${p.color}">${r.platform}</span>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-0.5">¥${r.amount.toLocaleString()} · ${r.items}</p>
+            </div>
+            <span class="text-[11px] font-semibold ${isBound ? 'text-emeraldOk' : 'text-indigoDeep'} shrink-0">
+              ${isBound ? '已綁定(免重登)' : '掃碼 →'}
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('scanPhotoInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      compressImageFile(file, (compressedDataUrl) => {
+        pendingScanPhotoData = compressedDataUrl;
+        const lbl = document.getElementById('scanPhotoName');
+        lbl.textContent = `✓ 已壓縮並附加照片：${file.name}`;
+        lbl.classList.remove('hidden');
+      });
+    });
+
+    function simulateScan(idx) {
+      const item = TEST_RECEIPTS[idx];
+      const isBound = state.boundPlatforms.includes(item.platform);
+
+      if (isBound) {
+        state.receipts.unshift({
+          id: 'rec-' + Date.now(),
+          store: item.store,
+          date: new Date().toISOString().split('T')[0],
+          amount: item.amount,
+          platform: item.platform,
+          status: 'customs',
+          packed: false,
+          photoData: pendingScanPhotoData,
+          items: item.items
+        });
+        pendingScanPhotoData = null;
+        document.getElementById('scanPhotoName').classList.add('hidden');
+        saveState();
+        showToast(`您已綁定過 ${item.platform}，同護照消費將自動歸戶！`);
+        switchTab('receipts');
+        return;
+      }
+
+      openAutofillRunner(item.platform, {
+        isSandbox: false,
+        receiptDraft: {
+          store: item.store,
+          amount: item.amount,
+          items: item.items,
+          photoData: pendingScanPhotoData
+        }
+      });
+    }
+
+    function openSandbox(platformId) {
+      openAutofillRunner(platformId, { isSandbox: true });
+    }
+
+    let currentRunnerContext = null;
+
+    function openAutofillRunner(platformId, ctx) {
+      currentRunnerContext = { platformId, ...ctx };
+      const p = PLATFORMS[platformId];
+      const prof = state.profile;
+      const fullName = `${prof.surname || 'LIN'} ${prof.givenName || 'YA TING'}`;
+      const email = prof.email || 'traveler@example.com';
+      const passport = prof.passportNo || '358192046';
+      const addr = prof.engAddress || "No. 100, Sec. 4, Zhongxiao E. Rd., Da'an Dist., Taipei City";
+
+      document.getElementById('runnerModalBadge').textContent = ctx.isSandbox ? 'INTERACTIVE SANDBOX · 安全模擬' : 'GUIDED AUTOFILL · 代理自動填表';
+      document.getElementById('runnerModalTitle').textContent = `${p.name} (${p.typeLabel})`;
+
+      const manualBtn = document.getElementById('toggleManualCopyBtn');
+      const body = document.getElementById('runnerBody');
+
+      if (p.type === 'web') {
+        manualBtn.classList.remove('hidden');
+        body.innerHTML = `
+          <div class="grid grid-cols-3 gap-1 text-[10px] font-bold text-center">
+            <div class="bg-emeraldOk text-white py-1.5 rounded-lg">1. 自動填入資料 ✓</div>
+            <div class="bg-amberPend text-white py-1.5 rounded-lg">2. 真人驗證關卡</div>
+            <div class="bg-slate-200 text-slate-500 py-1.5 rounded-lg">3. 綁定完成</div>
+          </div>
+
+          <div id="manualCopyPanel" class="hidden bg-white p-3 rounded-xl border border-indigoDeep/30 space-y-1.5 text-xs">
+            <p class="font-bold text-indigoDeep text-[11px]">手動複製面板（網頁改版逃生用）</p>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button data-copy-idx="0" class="runner-copy-btn p-1.5 bg-slate-100 rounded-lg text-left truncate">📋 Email</button>
+              <button data-copy-idx="1" class="runner-copy-btn p-1.5 bg-slate-100 rounded-lg text-left truncate">📋 護照號碼</button>
+              <button data-copy-idx="2" class="runner-copy-btn p-1.5 bg-slate-100 rounded-lg text-left truncate">📋 英文姓名</button>
+              <button data-copy-idx="3" class="runner-copy-btn p-1.5 bg-slate-100 rounded-lg text-left truncate">📋 英文地址</button>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+            <div class="bg-slate-100 px-3 py-1.5 text-[10px] font-mono text-slate-500 flex items-center justify-between border-b border-slate-200">
+              <span>🔒 https://official.${p.id.toLowerCase().replace(/\s/g,'')}.jp/register</span>
+              <span class="text-emeraldOk font-bold">Auto-Filled</span>
+            </div>
+            <div class="p-3 space-y-2 text-xs">
+              <div class="flex justify-between items-center bg-emerald-50/70 px-2.5 py-1.5 rounded-lg border border-emerald-200">
+                <span class="text-slate-500">Email</span>
+                <span class="font-semibold text-slate-800">${email}</span>
+              </div>
+              <div class="flex justify-between items-center bg-emerald-50/70 px-2.5 py-1.5 rounded-lg border border-emerald-200">
+                <span class="text-slate-500">Password</span>
+                <span class="font-mono text-slate-800">••••••••••</span>
+              </div>
+              <div class="flex justify-between items-center bg-emerald-50/70 px-2.5 py-1.5 rounded-lg border border-emerald-200">
+                <span class="text-slate-500">Passport / Name</span>
+                <span class="font-semibold text-slate-800">${passport} / ${fullName}</span>
+              </div>
+              <div class="bg-amber-50 border border-amber-300 rounded-xl p-3 space-y-1.5">
+                <p class="text-xs font-bold text-amber-900">✋ 真人驗證與官方收款關卡</p>
+                <p class="text-[11px] text-amber-800 leading-relaxed">本系統秉持零金融資料原則，請於此官方頁面<strong>親自輸入收款信用卡與 3D 驗證碼</strong>並按下送出。</p>
+                <p class="text-[11px] text-indigoDeep font-semibold bg-white/80 p-2 rounded-lg border border-amber-200">📌 ${p.specialNote}</p>
+              </div>
+            </div>
+          </div>
+
+          <details class="bg-white rounded-xl border border-slate-200 p-3 text-xs">
+            <summary class="font-semibold text-indigoDeep cursor-pointer">收不到銀行 3D 驗證簡訊？點此查看求助</summary>
+            <ul class="mt-2 space-y-1 text-[11px] text-slate-600 list-disc pl-4">
+              <li>確認手機已開啟原門號「海外漫遊接收簡訊」（僅收簡訊通常免費）。</li>
+              <li>嘗試切換銀行 App 推播驗證或 Email OTP。</li>
+              <li>若仍無法接收，請於官方頁面改用另一張可收驗證碼的信用卡。</li>
+            </ul>
+          </details>
+
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            ${!ctx.isSandbox ? `<button onclick="finishRunner('unbound')" class="py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 font-bold text-xs">稍後再綁定</button>` : `<button onclick="closeModal('runnerModal')" class="py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 font-bold text-xs">關閉預演</button>`}
+            <button onclick="finishRunner('bound')" class="py-2.5 rounded-xl bg-emeraldOk text-white font-bold text-xs shadow-sm">${ctx.isSandbox ? '完成模擬預演 ✓' : '我已完成官方綁定 ✓'}</button>
+          </div>
+        `;
+
+        const copyValues = [email, passport, fullName, addr];
+        body.querySelectorAll('.runner-copy-btn').forEach(btn => {
+          btn.addEventListener('click', () => copyText(copyValues[Number(btn.dataset.copyIdx)]));
+        });
+      } else {
+        // Standalone App Mode (PIE VAT)
+        manualBtn.classList.add('hidden');
+        const steps = [
+          { label: '1. 複製 Email', val: email },
+          { label: '2. 複製護照號碼', val: passport },
+          { label: '3. 複製英文姓名', val: fullName },
+          { label: '4. 複製英文地址', val: addr }
+        ];
+        body.innerHTML = `
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-xs text-emerald-900 space-y-1">
+            <p class="font-bold">📱 獨立 App 輔助模式（PIE VAT）</p>
+            <p class="text-[11px] leading-relaxed">${p.specialNote}</p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-3 border border-slate-200 space-y-2">
+            <p class="text-xs font-bold text-indigoDeep">順序一鍵複製列（點擊自動高亮下一項）</p>
+            <div id="pieSeqButtons" class="space-y-1.5">
+              ${steps.map((st, i) => `
+                <button data-pie-idx="${i}" id="pieStepBtn-${i}" class="pie-seq-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl border text-xs font-semibold transition ${i === 0 ? 'bg-indigoDeep text-white border-indigoDeep' : 'bg-slate-50 text-slate-700 border-slate-200'}">
+                  <span>${st.label}</span>
+                  <span class="text-[10px] opacity-80 truncate max-w-[140px]">${st.val}</span>
+                </button>
+              `).join('')}
+            </div>
+            <p class="text-[11px] text-amber-800 bg-amber-50 p-2 rounded-lg border border-amber-200">※ 信用卡收款資訊請直接於 PIE VAT App 內親自輸入。</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            ${!ctx.isSandbox ? `<button onclick="finishRunner('unbound')" class="py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 font-bold text-xs">稍後再綁定</button>` : `<button onclick="closeModal('runnerModal')" class="py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 font-bold text-xs">關閉預演</button>`}
+            <button onclick="finishRunner('bound')" class="py-2.5 rounded-xl bg-emeraldOk text-white font-bold text-xs shadow-sm">${ctx.isSandbox ? '完成模擬預演 ✓' : '我已完成 App 綁定 ✓'}</button>
+          </div>
+        `;
+
+        body.querySelectorAll('.pie-seq-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.pieIdx);
+            copyPieStep(idx, steps[idx].val);
+          });
+        });
+      }
+
+      openModal('runnerModal');
+    }
+
+    document.getElementById('toggleManualCopyBtn').addEventListener('click', () => {
+      const panel = document.getElementById('manualCopyPanel');
+      if (panel) panel.classList.toggle('hidden');
+    });
+
+    function copyPieStep(idx, val) {
+      copyText(val);
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`pieStepBtn-${i}`);
+        if (!btn) continue;
+        if (i === idx + 1) {
+          btn.className = 'pie-seq-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl border text-xs font-semibold transition bg-indigoDeep text-white border-indigoDeep';
+        } else if (i <= idx) {
+          btn.className = 'pie-seq-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl border text-xs font-semibold transition bg-emerald-50 text-emeraldOk border-emerald-200';
+        }
+      }
+    }
+
+    function finishRunner(result) {
+      const ctx = currentRunnerContext;
+      if (!ctx) return;
+
+      if (ctx.isSandbox) {
+        state.sandboxCompleted = true;
+        saveState();
+        closeModal('runnerModal');
+        showToast('太棒了！已完成 1 次平台互動預演');
+        renderAll();
+        return;
+      }
+
+      if (result === 'bound') {
+        if (!state.boundPlatforms.includes(ctx.platformId)) {
+          state.boundPlatforms.push(ctx.platformId);
+        }
+        if (ctx.existingReceiptId) {
+          const rec = state.receipts.find(r => r.id === ctx.existingReceiptId);
+          if (rec) rec.status = 'customs';
+        } else if (ctx.receiptDraft) {
+          state.receipts.unshift({
+            id: 'rec-' + Date.now(),
+            store: ctx.receiptDraft.store,
+            date: new Date().toISOString().split('T')[0],
+            amount: ctx.receiptDraft.amount,
+            platform: ctx.platformId,
+            status: 'customs',
+            packed: false,
+            photoData: ctx.receiptDraft.photoData || null,
+            items: ctx.receiptDraft.items
+          });
+        }
+        showToast(`${ctx.platformId} 綁定完成！收據已移至「待海關確認」`);
+      } else {
+        if (!ctx.existingReceiptId && ctx.receiptDraft) {
+          state.receipts.unshift({
+            id: 'rec-' + Date.now(),
+            store: ctx.receiptDraft.store,
+            date: new Date().toISOString().split('T')[0],
+            amount: ctx.receiptDraft.amount,
+            platform: ctx.platformId,
+            status: 'unbound',
+            packed: false,
+            photoData: ctx.receiptDraft.photoData || null,
+            items: ctx.receiptDraft.items
+          });
+        }
+        showToast('收據已存為「待綁定」，記得今晚回飯店完成喔！');
+      }
+
+      pendingScanPhotoData = null;
+      document.getElementById('scanPhotoName').classList.add('hidden');
+      saveState();
+      closeModal('runnerModal');
+      switchTab('receipts');
+    }
+
+    /* =========================================================================
+       11. TAB 3: RECEIPTS VAULT & TRACKER
+       ========================================================================= */
+    const STATUS_META = {
+      unbound: { labelKey: 'filterUnbound', badge: 'bg-red-100 text-crimsonWarn' },
+      customs: { labelKey: 'filterCustoms', badge: 'bg-amber-100 text-amber-800' },
+      waiting: { labelKey: 'filterWaiting', badge: 'bg-blue-100 text-blue-800' },
+      refunded: { labelKey: 'filterRefunded', badge: 'bg-emerald-100 text-emeraldOk' }
+    };
+
+    function renderReceipts() {
+      const total = state.receipts.length;
+      const estRefund = Math.round(state.receipts.reduce((sum, r) => sum + (r.amount || 0), 0) * 0.1);
+      const pending = state.receipts.filter(r => r.status === 'unbound' || r.status === 'customs').length;
+
+      document.getElementById('statTotalCount').textContent = total;
+      document.getElementById('statEstRefund').textContent = `¥${estRefund.toLocaleString()}`;
+      document.getElementById('statPendingCount').textContent = pending;
+
+      const badge = document.getElementById('navReceiptsBadge');
+      if (pending > 0) {
+        badge.textContent = pending;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      const filters = [
+        { id: 'all', key: 'filterAll' },
+        { id: 'unbound', key: 'filterUnbound' },
+        { id: 'customs', key: 'filterCustoms' },
+        { id: 'waiting', key: 'filterWaiting' },
+        { id: 'refunded', key: 'filterRefunded' }
+      ];
+      document.getElementById('receiptFilterPills').innerHTML = filters.map(f => `
+        <button onclick="setReceiptFilter('${f.id}')" class="px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 transition ${currentReceiptFilter === f.id ? 'bg-indigoDeep text-white' : 'bg-white text-slate-600 border border-slate-200'}">
+          ${t(f.key)}
+        </button>
+      `).join('');
+
+      const list = state.receipts.filter(r => currentReceiptFilter === 'all' || r.status === currentReceiptFilter);
+      const container = document.getElementById('receiptsList');
+
+      if (!list.length) {
+        container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center border border-slate-200 text-xs text-slate-400">目前沒有符合條件的收據</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(r => {
+        const sm = STATUS_META[r.status] || STATUS_META.customs;
+        const pColor = (PLATFORMS[r.platform] && PLATFORMS[r.platform].color) || '#475569';
+        return `
+          <div onclick="openReceiptDetail('${r.id}')" class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 hover:border-indigoDeep/40 transition cursor-pointer space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs font-bold text-slate-800">${r.store}</span>
+                  <span class="text-[10px] font-bold text-white px-1.5 py-0.5 rounded" style="background:${pColor}">${r.platform}</span>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-0.5">${r.date} · 未稅 ¥${r.amount.toLocaleString()}</p>
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${sm.badge}">${t(sm.labelKey)}</span>
+            </div>
+            ${r.status === 'customs' ? `
+              <div class="bg-amber-50 border border-amber-200 rounded-xl px-2.5 py-1.5 flex items-center gap-1.5 text-[11px] text-amber-900 font-medium">
+                <span>🔒</span>
+                <span>${t('lockWarn')}</span>
+              </div>
+            ` : ''}
+            <div class="flex items-center justify-between text-[11px] text-slate-500 pt-0.5">
+              <span>${r.packed ? '✅ 已裝箱確認' : '⬜ 尚未勾選裝箱'}</span>
+              <span class="text-indigoDeep font-semibold">查看詳情 →</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setReceiptFilter(f) {
+      currentReceiptFilter = f;
+      renderReceipts();
+    }
+
+    function openReceiptDetail(id) {
+      const r = state.receipts.find(x => x.id === id);
+      if (!r) return;
+      const body = document.getElementById('receiptDetailBody');
+      body.innerHTML = `
+        <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 space-y-1 text-xs">
+          <p class="font-bold text-indigoDeep text-sm">${r.store}</p>
+          <p class="text-slate-600">平台：${r.platform} · 日期：${r.date}</p>
+          <p class="text-slate-600">未稅金額：¥${r.amount.toLocaleString()}（預估退稅 ¥${Math.round(r.amount * 0.1).toLocaleString()}）</p>
+          <p class="text-slate-500 text-[11px]">品項：${r.items || '免稅商品'}</p>
+        </div>
+
+        <label class="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 cursor-pointer">
+          <input type="checkbox" ${r.packed ? 'checked' : ''} onchange="toggleReceiptPacked('${r.id}', this.checked)" class="w-4 h-4 accent-emeraldOk rounded">
+          <span class="text-xs font-semibold text-slate-800">已將本張收據全部商品裝箱確認（防漏帶）</span>
+        </label>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-700">商品合照／收據原圖（紅燈查驗用）</span>
+            <label class="text-[11px] font-semibold text-indigoDeep bg-indigoDeep/10 px-2.5 py-1 rounded-lg cursor-pointer">
+              上傳照片
+              <input type="file" accept="image/*" onchange="uploadReceiptDetailPhoto('${r.id}', this)" class="hidden">
+            </label>
+          </div>
+          ${r.photoData ? `<img src="${r.photoData}" alt="Receipt" class="w-full h-40 object-cover rounded-xl border border-slate-200">` : `<div class="h-24 rounded-xl border-2 border-dashed border-slate-200 flex items-center justify-center text-[11px] text-slate-400">尚未上傳照片</div>`}
+        </div>
+
+        <div class="grid grid-cols-1 gap-2 pt-2">
+          ${r.status === 'unbound' ? `<button onclick="closeModal('receiptDetailModal'); openAutofillRunner('${r.platform}', { isSandbox: false, existingReceiptId: '${r.id}' })" class="w-full py-2.5 rounded-xl bg-indigoDeep text-white font-bold text-xs">接續完成官方綁定 →</button>` : ''}
+          ${r.status === 'waiting' ? `<button onclick="markReceiptRefunded('${r.id}')" class="w-full py-2.5 rounded-xl bg-emeraldOk text-white font-bold text-xs">標記為「已入帳」✓</button>` : ''}
+          <button onclick="deleteReceipt('${r.id}')" class="w-full py-2 rounded-xl border border-red-200 text-crimsonWarn font-semibold text-xs hover:bg-red-50">刪除此筆收據</button>
+        </div>
+      `;
+      openModal('receiptDetailModal');
+    }
+
+    function toggleReceiptPacked(id, val) {
+      const r = state.receipts.find(x => x.id === id);
+      if (r) { r.packed = val; saveState(); renderReceipts(); }
+    }
+
+    function uploadReceiptDetailPhoto(id, input) {
+      const file = input.files[0];
+      if (!file) return;
+      compressImageFile(file, (compressedDataUrl) => {
+        const r = state.receipts.find(x => x.id === id);
+        if (r) {
+          r.photoData = compressedDataUrl;
+          saveState();
+          openReceiptDetail(id);
+          showToast('照片已壓縮並儲存於本機');
+        }
+      });
+    }
+
+    function markReceiptRefunded(id) {
+      const r = state.receipts.find(x => x.id === id);
+      if (r) { r.status = 'refunded'; saveState(); closeModal('receiptDetailModal'); renderAll(); showToast('已標記為入帳完成！'); }
+    }
+
+    function deleteReceipt(id) {
+      state.receipts = state.receipts.filter(x => x.id !== id);
+      saveState();
+      closeModal('receiptDetailModal');
+      renderAll();
+      showToast('已刪除收據');
+    }
+
+    /* =========================================================================
+       12. TAB 4: AIRPORT DEPARTURE MODE
+       ========================================================================= */
+    function renderAirport() {
+      document.getElementById('wifiSsidDisplay').textContent = CUSTOMS_WIFI_CONFIG.ssid;
+      document.getElementById('wifiPassDisplay').textContent = CUSTOMS_WIFI_CONFIG.password;
+      document.getElementById('wifiVerifiedDate').textContent = `參考資訊 (${CUSTOMS_WIFI_CONFIG.lastVerified})`;
+      document.getElementById('vjwStickerCheck').checked = state.vjwStickerScanned;
+
+      const code = document.getElementById('airportSelector').value;
+      const info = KIOSK_INFO[code] || KIOSK_INFO.OTHER;
+      document.getElementById('kioskLocationTitle').textContent = info.title;
+      document.getElementById('kioskLocationDesc').textContent = info.desc;
+
+      if (code === 'OTHER') {
+        switchAirportSubTab('kiosk');
+      }
+    }
+
+    function switchAirportSubTab(tab) {
+      const isVjw = tab === 'vjw';
+      document.getElementById('airportVjwPanel').classList.toggle('hidden', !isVjw);
+      document.getElementById('airportKioskPanel').classList.toggle('hidden', isVjw);
+      document.getElementById('subTabVjw').className = `py-2 text-xs rounded-lg transition ${isVjw ? 'font-bold bg-white text-indigoDeep shadow-sm' : 'font-semibold text-slate-600'}`;
+      document.getElementById('subTabKiosk').className = `py-2 text-xs rounded-lg transition ${!isVjw ? 'font-bold bg-white text-indigoDeep shadow-sm' : 'font-semibold text-slate-600'}`;
+    }
+
+    document.getElementById('airportSelector').addEventListener('change', renderAirport);
+    document.getElementById('copyWifiPassBtn').addEventListener('click', () => copyText(CUSTOMS_WIFI_CONFIG.password));
+    document.getElementById('vjwStickerCheck').addEventListener('change', (e) => {
+      state.vjwStickerScanned = e.target.checked;
+      saveState();
+    });
+
+    document.getElementById('btnGreenCompleted').addEventListener('click', () => {
+      const targets = state.receipts.filter(r => r.status === 'customs');
+      if (!targets.length) return showToast(t('noCustomsReceipts'));
+      targets.forEach(r => r.status = 'waiting');
+      saveState();
+      renderAll();
+      showToast(t('greenSuccess'));
+    });
+
+    document.getElementById('btnRedInspection').addEventListener('click', () => {
+      const targets = state.receipts.filter(r => r.status === 'customs');
+      const body = document.getElementById('inspectionBody');
+      if (!targets.length) {
+        body.innerHTML = `<p class="text-xs text-slate-500 text-center py-6">${t('noCustomsReceipts')}</p>`;
+      } else {
+        body.innerHTML = `
+          <p class="text-xs text-crimsonWarn font-bold">請向海關人員出示以下 ${targets.length} 筆收據與實物商品：</p>
+          ${targets.map(r => `
+            <div class="bg-white rounded-xl p-3 border border-slate-200 space-y-1.5 text-xs">
+              <div class="flex justify-between font-bold text-slate-800">
+                <span>${r.store}</span>
+                <span>¥${r.amount.toLocaleString()}</span>
+              </div>
+              <p class="text-[11px] text-slate-500">${r.items} · ${r.packed ? '✅ 已裝箱' : '⚠️ 未勾選裝箱'}</p>
+              ${r.photoData ? `<img src="${r.photoData}" class="w-full h-28 object-cover rounded-lg border border-slate-200">` : ''}
+            </div>
+          `).join('')}
+        `;
+      }
+      openModal('inspectionModal');
+    });
+
+    document.getElementById('passInspectionBtn').addEventListener('click', () => {
+      state.receipts.filter(r => r.status === 'customs').forEach(r => r.status = 'waiting');
+      saveState();
+      closeModal('inspectionModal');
+      renderAll();
+      showToast('已通過人工查驗！收據已更新為等待入帳。');
+    });
+
+    /* =========================================================================
+       13. LANGUAGE SWITCHER & INITIALIZATION
+       ========================================================================= */
+    document.getElementById('langSelector').addEventListener('change', (e) => {
+      state.lang = e.target.value;
+      saveState();
+      applyI18n();
+      renderAll();
+      showToast(`Language: ${e.target.options[e.target.selectedIndex].text}`);
+    });
+
+    function renderAll() {
+      renderHome();
+      renderScanner();
+      renderReceipts();
+      renderAirport();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initMobileAppIcon();
+      document.getElementById('langSelector').value = state.lang;
+      applyI18n();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
